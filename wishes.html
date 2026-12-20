@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ede3">
+  <meta name="description" content="Choose a small winter wish to carry into the year ahead.">
+  <title>The Wish Book · Dear You</title>
+  <link rel="stylesheet" href="dear-you-pages.css">
+  <link rel="stylesheet" href="dear-you-polish.css">
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="page">
+    <header class="masthead">
+      <a class="wordmark logo-wordmark" href="index.html" aria-label="Dear You home">
+        <img class="brand-logo brand-logo-light" src="dear_you_logo_vector.svg" alt="Dear You — Made with memories, just for you">
+        <img class="brand-logo brand-logo-dark" src="dear_you_logo_dark.svg" alt="Dear You — Made with memories, just for you">
+      </a>
+      <nav class="site-nav" aria-label="Keepsake pages">
+        <a href="index.html">The note</a>
+        <a href="winter.html">Winter world</a>
+        <a href="wishes.html" aria-current="page">Wish book</a>
+        <a href="create.html">Card studio</a>
+      </nav>
+      <div class="head-tools">
+        <span class="edition">A winter keepsake · no. 03</span>
+        <button class="sound-toggle motion-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Pause snowfall" title="Pause snowfall">
+          <span class="sound-icon" aria-hidden="true">❄</span><span id="snow-label">Snow on</span>
+        </button>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on little chimes">
+          <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Chimes off</span>
+        </button>
+        <button class="sound-toggle theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Turn on dark mode" title="Toggle dark mode">
+          <span class="sound-icon" id="theme-icon" aria-hidden="true">☾</span><span class="theme-label" id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wish-page">
+      <div class="wish-layout">
+        <section class="feature-copy" aria-labelledby="wish-heading">
+          <p class="eyebrow">Chapter three · keep a little hope</p>
+          <h1 id="wish-heading">Pick a wish<br>to carry <em>with you.</em></h1>
+          <p class="wish-intro">Choose the words that feel right for <span data-recipient>Emma</span> today. Keep them close, or let the little wish book choose for you.</p>
+          <div class="feature-actions">
+            <button class="primary-button" id="surprise-button" type="button">Surprise me <span aria-hidden="true">✧</span></button>
+            <a class="quiet-link" href="winter.html">Back to the winter world →</a>
+            <a class="quiet-link restart-link" href="index.html">Read the note again ↗</a>
+          </div>
+          <a class="card-journey-link" id="create-card-link" href="create.html">Turn your wish into a card <span aria-hidden="true">↗</span></a>
+          <div class="selected-wish" aria-live="polite" aria-atomic="true">
+            <span class="selected-label" id="selected-label">Your wish is waiting</span>
+            <p class="selected-text" id="selected-text">Choose a card and tuck a little hope in your pocket.</p>
+          </div>
+          <p class="sr-only" id="status-message" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <section class="wish-board" aria-label="Choose one of four little wishes">
+          <button class="wish-option" type="button" data-wish="May the little things keep finding you." aria-pressed="false">
+            <span class="wish-symbol" aria-hidden="true">✧</span>
+            <span class="wish-number">A wish for wonder · 01</span>
+            <span class="wish-copy">May the little things keep finding you.</span>
+          </button>
+          <button class="wish-option" type="button" data-wish="May there always be a light on when you come home." aria-pressed="false">
+            <span class="wish-symbol" aria-hidden="true">⌂</span>
+            <span class="wish-number">A wish for home · 02</span>
+            <span class="wish-copy">May there always be a light on when you come home.</span>
+          </button>
+          <button class="wish-option" type="button" data-wish="May this season leave a little warmth in your pockets." aria-pressed="false">
+            <span class="wish-symbol" aria-hidden="true">❄</span>
+            <span class="wish-number">A wish for warmth · 03</span>
+            <span class="wish-copy">May this season leave a little warmth in your pockets.</span>
+          </button>
+          <button class="wish-option" type="button" data-wish="May the year ahead bring you reasons to look up." aria-pressed="false">
+            <span class="wish-symbol" aria-hidden="true">☾</span>
+            <span class="wish-number">A wish for tomorrow · 04</span>
+            <span class="wish-copy">May the year ahead bring you reasons to look up.</span>
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>A LITTLE THING TO KEEP</span><span class="footer-snow" aria-hidden="true">✳ &nbsp; ❄ &nbsp; ✳</span>
+      <span>Made with love by <span class="footer-brand">dear you</span></span>
+    </footer>
+  </div>
+  <script src="dear-you-pages.js"></script>
+  <script>
+    const wishCards = [...document.querySelectorAll('.wish-option')];
+    const selectedText = document.querySelector('#selected-text');
+    const selectedLabel = document.querySelector('#selected-label');
+    const status = document.querySelector('#status-message');
+    const createCardLink = document.querySelector('#create-card-link');
+    let selectedIndex = -1;
+
+    function chooseWish(index) {
+      selectedIndex = index;
+      wishCards.forEach((card, cardIndex) => card.setAttribute('aria-pressed', String(cardIndex === index)));
+      const wish = wishCards[index].dataset.wish;
+      selectedText.textContent = wish;
+      selectedLabel.textContent = `Tucked away for ${window.DearYou.noteDetails.recipient}`;
+      status.textContent = `Selected wish: ${wish}`;
+      const cardUrl = new URL('create.html', window.location.href);
+      cardUrl.search = new URLSearchParams({
+        to: window.DearYou.noteDetails.recipient,
+        from: window.DearYou.noteDetails.sender,
+        message: wish
+      }).toString();
+      createCardLink.href = cardUrl.toString();
+    }
+
+    wishCards.forEach((card, index) => card.addEventListener('click', () => chooseWish(index)));
+    document.querySelector('#surprise-button').addEventListener('click', () => {
+      let nextIndex = Math.floor(Math.random() * wishCards.length);
+      if (wishCards.length > 1 && nextIndex === selectedIndex) nextIndex = (nextIndex + 1) % wishCards.length;
+      chooseWish(nextIndex);
+    });
+  </script>
+</body>
+</html>

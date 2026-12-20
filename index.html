@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ede3">
+  <meta name="description" content="A small Christmas keepsake from dear you, made especially for Emma.">
+  <title>A Little Note From Dear You</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2ede3;
+      --paper-light: #fbf8f0;
+      --paper-deep: #e8e0d2;
+      --ink: #263c32;
+      --ink-soft: #617167;
+      --pine: #315343;
+      --pine-dark: #1d392e;
+      --sage: #d8e2d7;
+      --berry: #a64d4b;
+      --berry-dark: #873d3d;
+      --gold: #bd9857;
+      --gold-light: #e2ca91;
+      --line: #d6cebd;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #16231c;
+      --paper-light: #21332a;
+      --paper-deep: #293a2f;
+      --ink: #f1edde;
+      --ink-soft: #c4cabb;
+      --pine: #d2e0d1;
+      --pine-dark: #e5eddf;
+      --sage: #33463a;
+      --berry: #e59282;
+      --berry-dark: #bc6e62;
+      --gold: #ddc17d;
+      --gold-light: #efdaa3;
+      --line: #46564a;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; background: var(--paper); }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 77% 27%, rgba(218, 226, 211, .65), transparent 31%),
+        radial-gradient(ellipse at 7% 90%, rgba(222, 199, 166, .24), transparent 29%),
+        linear-gradient(135deg, #f6f2e9, #eee8dc 76%, #f3eee4);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse at 78% 25%, rgba(78, 104, 78, .22), transparent 32%),
+        radial-gradient(ellipse at 12% 88%, rgba(111, 68, 58, .14), transparent 29%),
+        linear-gradient(135deg, #15221b, #19271f 62%, #121c17);
+    }
+
+    :root[data-theme="dark"] body::before { opacity: .18; }
+    :root[data-theme="dark"] .masthead,
+    :root[data-theme="dark"] .footer { border-color: rgba(226, 229, 211, .14); }
+    :root[data-theme="dark"] .wordmark-note,
+    :root[data-theme="dark"] .site-nav a,
+    :root[data-theme="dark"] .edition,
+    :root[data-theme="dark"] .signature,
+    :root[data-theme="dark"] .art-caption { color: #b9c2b5; }
+    :root[data-theme="dark"] .story-intro { color: var(--ink-soft); }
+    :root[data-theme="dark"] .sound-toggle {
+      border-color: #4b5c4e;
+      color: var(--ink);
+      background: rgba(247, 243, 225, .055);
+    }
+    :root[data-theme="dark"] .sound-toggle:hover { border-color: #82917c; background: rgba(247, 243, 225, .11); }
+    :root[data-theme="dark"] .to-card {
+      border-color: #526051;
+      background: rgba(250, 247, 232, .055);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.018);
+    }
+    :root[data-theme="dark"] .to-label,
+    :root[data-theme="dark"] .to-note,
+    :root[data-theme="dark"] .wish-head { color: #bdc4b6; }
+    :root[data-theme="dark"] .primary-button {
+      border-color: #e4ca91;
+      color: #fff8e9;
+      background: linear-gradient(110deg, #a9514c, #803e3b);
+    }
+    :root[data-theme="dark"] .primary-button:hover { background: linear-gradient(110deg, #b95c55, #914642); }
+    :root[data-theme="dark"] .back-button { border-color: #566456; color: var(--ink); }
+    :root[data-theme="dark"] .back-button:hover { background: rgba(255,255,255,.07); }
+    :root[data-theme="dark"] .wish-card { background: rgba(245, 240, 224, .07); }
+    :root[data-theme="dark"] .wish-text { color: #f0e9d7; }
+    :root[data-theme="dark"] .wish-refresh { color: #ffe8d8; background: rgba(229, 146, 130, .23); }
+    :root[data-theme="dark"] .art-caption::before,
+    :root[data-theme="dark"] .art-caption::after { background: #4b5b4c; }
+    :root[data-theme="dark"] .footer { color: #abb5a8; }
+    :root[data-theme="dark"] .site-nav a:hover { color: var(--ink); }
+
+    body::before {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      opacity: .43;
+      background-image:
+        radial-gradient(1px 1px at 13% 19%, rgba(87, 98, 79, .42) 98%, transparent),
+        radial-gradient(1px 1px at 36% 78%, rgba(146, 112, 75, .35) 98%, transparent),
+        radial-gradient(1px 1px at 61% 11%, rgba(87, 98, 79, .35) 98%, transparent),
+        radial-gradient(1px 1px at 89% 68%, rgba(146, 112, 75, .33) 98%, transparent),
+        radial-gradient(1px 1px at 75% 89%, rgba(87, 98, 79, .3) 98%, transparent);
+      content: "";
+    }
+
+    .snowfall {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-flake {
+      position: absolute;
+      top: -14px;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      border: 1px solid rgba(119, 143, 124, .16);
+      border-radius: 50%;
+      background: #fffef7;
+      box-shadow: 0 0 8px rgba(126, 151, 132, .62);
+      opacity: 0;
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+      will-change: transform, opacity;
+    }
+    :root[data-snow="off"] .ambient-flake { animation-play-state: paused; }
+
+    .ambient-flake:nth-child(7n)::before {
+      position: absolute;
+      top: -6px;
+      left: -4px;
+      color: #c5a45f;
+      content: "✧";
+      font-size: 11px;
+      line-height: 1;
+      text-shadow: 0 0 6px rgba(197, 164, 95, .48);
+    }
+
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: min(1210px, calc(100% - 88px));
+      min-height: 100vh;
+      flex-direction: column;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      min-height: 96px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(43, 61, 49, .17);
+      animation: intro-down .65s cubic-bezier(.2,.7,.25,1) both;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark-seal {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid rgba(166, 77, 75, .55);
+      border-radius: 50%;
+      color: var(--berry);
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+
+    .wordmark-text { display: flex; flex-direction: column; gap: 1px; }
+    .wordmark-name { font-family: var(--serif); font-size: 24px; font-style: italic; letter-spacing: -.04em; line-height: 1; }
+    .wordmark-note { color: #77796d; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+
+    .head-tools { display: flex; align-items: center; gap: 26px; }
+    .site-nav { display: flex; align-items: center; gap: 24px; }
+    .site-nav a {
+      position: relative;
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 7px 0;
+      color: #74796e;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .18s ease;
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .site-nav a[aria-current="page"] { color: var(--berry); }
+    .site-nav a[aria-current="page"]::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: currentColor; content: ""; }
+    .edition { color: #73776b; font-size: 9px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+
+    .sound-toggle {
+      display: inline-flex;
+      min-height: 39px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .34);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .sound-toggle:hover { transform: translateY(-1px); border-color: #b9aa8d; background: #fffcf5; }
+    .sound-icon { display: grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; color: var(--berry); background: #f0dfd7; font-size: 12px; }
+
+    .story-layout {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(390px, .91fr) minmax(490px, 1.09fr);
+      align-items: center;
+      gap: clamp(35px, 6vw, 86px);
+      padding: 48px 2.7% 45px;
+    }
+
+    .story-copy { max-width: 475px; animation: intro-up .8s .08s cubic-bezier(.2,.7,.25,1) both; }
+    .story-meta { display: flex; align-items: center; gap: 12px; margin: 0 0 25px; color: var(--berry); font-size: 9px; font-weight: 700; letter-spacing: .19em; line-height: 1.5; text-transform: uppercase; }
+    .meta-stem { width: 25px; height: 1px; background: var(--berry); }
+
+    h1 {
+      max-width: 560px;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(52px, 4.2vw, 64px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+
+    h1 em { color: var(--berry); font-weight: 400; }
+    .story-intro { max-width: 385px; margin: 23px 0 27px; color: #606c61; font-size: 14px; line-height: 1.85; }
+
+    .to-card {
+      display: flex;
+      width: min(100%, 370px);
+      min-height: 77px;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 21px;
+      padding: 12px 15px;
+      border: 1px solid #d4c9b5;
+      border-radius: 4px;
+      background: rgba(255, 252, 245, .65);
+      box-shadow: 0 5px 15px rgba(65, 55, 39, .035), inset 0 0 0 4px rgba(255,255,255,.32);
+    }
+
+    .to-stamp {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(166,77,75,.45);
+      border-radius: 50%;
+      color: var(--berry);
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: italic;
+      box-shadow: inset 0 0 0 3px rgba(166,77,75,.055);
+    }
+
+    .to-copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+    .to-label { color: #72786b; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .to-name { color: var(--ink); font-family: var(--serif); font-size: 23px; font-style: italic; line-height: 1.1; }
+    .to-note { margin-left: auto; color: #76796d; font-family: var(--serif); font-size: 12px; font-style: italic; line-height: 1.35; text-align: right; }
+
+    .personalize-button {
+      min-height: 42px;
+      margin-left: auto;
+      padding: 0 10px;
+      border: 1px solid rgba(166,77,75,.32);
+      border-radius: 3px;
+      color: var(--berry-dark);
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .personalize-button:hover { background: rgba(166,77,75,.07); }
+
+    .button-row { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .primary-button {
+      display: inline-flex;
+      min-height: 51px;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 19px;
+      border: 1px solid var(--pine-dark);
+      border-radius: 3px;
+      color: #fcf7eb;
+      background: linear-gradient(110deg, #315644, #244535);
+      box-shadow: 0 6px 14px rgba(35, 62, 47, .16), inset 0 1px rgba(255,255,255,.12);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .095em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .primary-button:hover { transform: translateY(-2px); background: linear-gradient(110deg, #3b654f, #2b503b); box-shadow: 0 9px 18px rgba(35,62,47,.2); }
+    .button-arrow { color: #e3c986; font-size: 18px; font-weight: 400; line-height: 1; }
+    .signature { color: #7b7c70; font-size: 10px; }
+    .signature b { display: block; margin-top: 2px; color: var(--berry); font-family: var(--serif); font-size: 17px; font-style: italic; font-weight: 400; }
+
+    .back-button {
+      display: none;
+      min-height: 44px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid #cfc5b4;
+      border-radius: 3px;
+      color: var(--ink);
+      background: transparent;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .back-button:hover { background: rgba(255,255,255,.48); }
+
+    .wish-card {
+      display: none;
+      width: min(100%, 370px);
+      margin-top: 18px;
+      padding: 13px 15px 14px;
+      border-left: 2px solid var(--gold);
+      background: rgba(255,255,255,.43);
+      animation: card-in .35s ease both;
+    }
+
+    .wish-card.is-visible { display: block; }
+    .wish-head { display: flex; align-items: center; justify-content: space-between; color: #7c7869; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .wish-refresh { display: grid; width: 24px; height: 24px; place-items: center; border: 0; border-radius: 50%; color: var(--berry); background: #f0e3d8; cursor: pointer; }
+    .wish-text { margin: 4px 0 0; color: var(--pine-dark); font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1.35; }
+
+    .personal-note {
+      display: none;
+      max-width: 440px;
+      margin-top: 19px;
+      padding: 17px 18px 14px;
+      border: 1px solid rgba(189,152,87,.45);
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(255,252,244,.92), rgba(245,238,222,.72));
+      box-shadow: 0 10px 24px rgba(58,55,42,.075), inset 0 0 0 4px rgba(255,255,255,.28);
+    }
+    .story.is-open .personal-note { display: block; animation: letter-unfold .72s .18s cubic-bezier(.18,.72,.22,1) both; }
+    .personal-note-label { margin: 0; color: var(--berry); font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .personal-note-copy { margin: 8px 0 13px; color: var(--ink); font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1.48; }
+    .personal-note-copy:focus { outline: none; }
+    .personal-note-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-soft); font-family: var(--serif); font-size: 12px; font-style: italic; }
+    .personal-note-footer b { color: var(--berry); font-weight: 400; }
+    .share-note { min-height: 39px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: transparent; font-family: var(--sans); font-size: 8px; font-style: normal; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; }
+    .share-note:hover { border-color: var(--gold); background: rgba(255,255,255,.5); }
+    .journey-next { display: none; width: fit-content; min-height: 42px; align-items: center; gap: 10px; margin-top: 13px; padding: 0 12px; border-bottom: 1px solid rgba(166,77,75,.35); color: var(--berry-dark); font-size: 9px; font-weight: 700; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
+    .journey-next span { color: var(--gold); font-size: 17px; transition: transform .2s ease; }
+    .journey-next:hover span { transform: translateX(4px); }
+    .story.is-open .journey-next { display: inline-flex; animation: intro-up .55s .35s both; }
+
+    .note-dialog { width: min(490px, calc(100% - 30px)); max-height: min(90dvh, 750px); overflow-y: auto; padding: 0; border: 1px solid rgba(189,152,87,.65); border-radius: 7px; color: var(--ink); background: var(--paper-light); box-shadow: 0 24px 90px rgba(24,34,27,.28); }
+    .note-dialog::backdrop { background: rgba(17,28,21,.52); backdrop-filter: blur(4px); }
+    .note-form { padding: clamp(20px,5vw,34px); }
+    .note-form .eyebrow { margin-bottom: 12px; }
+    .note-form h2 { margin: 0; font-family: var(--serif); font-size: clamp(29px,7vw,38px); font-weight: 400; letter-spacing: -.04em; }
+    .dialog-help { margin: 9px 0 19px; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+    .note-form label { display: block; margin: 13px 0 6px; color: var(--ink-soft); font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .note-form input, .note-form textarea { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: var(--paper); font: 14px/1.5 var(--sans); }
+    .note-form textarea { min-height: 110px; resize: vertical; font-family: var(--serif); }
+    .note-form input:focus, .note-form textarea:focus { outline: 2px solid rgba(166,77,75,.42); outline-offset: 1px; }
+    .dialog-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 18px; }
+    .dialog-actions .back-button { display: inline-flex; }
+    :root[data-theme="dark"] .personal-note { border-color: #6b755c; background: linear-gradient(135deg, rgba(43,58,47,.96), rgba(35,49,40,.91)); box-shadow: 0 10px 24px rgba(0,0,0,.2), inset 0 0 0 4px rgba(255,255,255,.025); }
+    :root[data-theme="dark"] .personalize-button { border-color: rgba(229,146,130,.45); color: var(--berry); }
+    :root[data-theme="dark"] .share-note { border-color: #566456; color: var(--ink); }
+    :root[data-theme="dark"] .journey-next { color: var(--berry); }
+
+    .art-column { position: relative; width: 100%; max-width: 640px; justify-self: end; animation: art-arrive .95s .16s cubic-bezier(.2,.75,.2,1) both; }
+    .art-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #d3c9b8;
+      border-radius: 13px 13px 4px 4px;
+      background: #e0e6dc;
+      box-shadow: 0 18px 35px rgba(56, 56, 43, .11), 0 2px 6px rgba(56,56,43,.06);
+      transform: rotate(.45deg);
+      transition: border-radius .5s ease, transform .5s ease, box-shadow .5s ease;
+    }
+
+    .art-frame::before {
+      position: absolute;
+      z-index: 2;
+      inset: 10px;
+      border: 1px solid rgba(255,252,243,.65);
+      border-radius: 7px 7px 2px 2px;
+      pointer-events: none;
+      content: "";
+    }
+
+    .story.is-opening .art-frame::after {
+      position: absolute;
+      z-index: 3;
+      inset: -20%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 52%, rgba(255,247,213,.82), rgba(255,247,213,.16) 42%, transparent 68%);
+      animation: reveal-glow .85s ease-out both;
+      content: "";
+    }
+
+    .art-svg { display: block; width: 100%; height: auto; }
+    .globe-art { position: absolute; inset: 0; display: grid; place-items: center; padding: 2%; opacity: 0; pointer-events: none; transform: scale(.91) rotate(-2deg); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.75,.2,1); }
+    .globe-button { width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .globe-button:focus-visible { outline-offset: -10px; }
+    .globe-button svg { display: block; width: 100%; }
+    .story.is-open .village-art { opacity: 0; transform: scale(1.05) rotate(2deg); }
+    .story.is-open .globe-art { opacity: 1; pointer-events: auto; transform: scale(1) rotate(0); }
+    .story.is-open .art-frame { border-radius: 50% 50% 6px 6px / 24% 24% 4px 4px; box-shadow: 0 22px 45px rgba(47,66,50,.15); }
+    .story.is-swirl .globe-snow { animation: globe-snow 1.1s ease-in-out 2; }
+    .flake { transform-box: fill-box; transform-origin: center; animation: village-fall 5s ease-in-out infinite alternate; }
+    .flake:nth-child(2n) { animation-delay: -2.6s; animation-duration: 6.4s; }
+
+    .art-seal {
+      position: absolute;
+      z-index: 4;
+      top: 21px;
+      right: 22px;
+      display: grid;
+      width: 79px;
+      height: 79px;
+      place-items: center;
+      border: 1px solid #c5aa70;
+      border-radius: 50%;
+      color: #775e37;
+      background: rgba(246,239,219,.88);
+      box-shadow: 0 4px 12px rgba(52,49,36,.12), inset 0 0 0 4px rgba(255,255,255,.3);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(8deg);
+      transition: opacity .25s ease, transform .3s ease;
+    }
+
+    .art-seal span { display: block; font-family: var(--serif); font-size: 22px; font-style: italic; font-weight: 400; letter-spacing: 0; line-height: 1; text-transform: none; }
+    .story.is-open .art-seal { opacity: 0; transform: rotate(20deg) scale(.8); }
+    .art-caption { display: flex; align-items: center; gap: 12px; margin: 16px 3px 0; color: #6f786c; font-size: 8px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .art-caption::before, .art-caption::after { height: 1px; flex: 1; background: #d4cbb9; content: ""; }
+
+    .snowman-sticker {
+      position: absolute;
+      z-index: 5;
+      bottom: 37px;
+      left: -36px;
+      display: grid;
+      width: 82px;
+      height: 82px;
+      place-items: center;
+      border: 1px solid rgba(189,152,87,.58);
+      border-radius: 50%;
+      color: var(--berry);
+      background: #f8f3e8;
+      box-shadow: 0 6px 18px rgba(61,55,42,.13);
+      font-family: var(--serif);
+      font-size: 36px;
+      transform: rotate(-11deg);
+      transition: opacity .2s ease;
+    }
+
+    .story.is-open .snowman-sticker { opacity: 0; }
+
+    .story-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: #77796d;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .status-dot { width: 6px; height: 6px; border: 1px solid var(--berry); border-radius: 50%; background: transparent; }
+    .story.is-open .status-dot { background: var(--berry); box-shadow: 0 0 0 3px rgba(166,77,75,.1); }
+
+    .footer {
+      display: flex;
+      min-height: 59px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(43,61,49,.17);
+      color: #818174;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .footer-brand { color: var(--berry); font-family: var(--serif); font-size: 15px; font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .footer-snow { color: #a98d55; font-size: 13px; letter-spacing: .4em; }
+
+    @keyframes snow-float { from { transform: translate(0, -2px); opacity: .55; } to { transform: translate(3px, 9px); opacity: 1; } }
+    @keyframes snowfall { from { transform: translate3d(0, -3vh, 0); opacity: 0; } 8% { opacity: .72; } to { transform: translate3d(var(--drift), 108vh, 0); opacity: .16; } }
+    @keyframes intro-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes intro-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes art-arrive { from { opacity: 0; transform: translateY(20px) rotate(1.4deg) scale(.985); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
+    @keyframes village-fall { from { transform: translateY(-2px); opacity: .5; } to { transform: translateY(9px); opacity: 1; } }
+    @keyframes globe-snow { 0% { transform: translate(0,0) rotate(0); } 40% { transform: translate(17px,12px) rotate(5deg); } 75% { transform: translate(-11px,26px) rotate(-4deg); } 100% { transform: translate(1px,5px) rotate(0); } }
+    @keyframes card-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes letter-unfold { from { opacity: 0; clip-path: inset(0 0 95% 0); transform: translateY(9px) scale(.98); } to { opacity: 1; clip-path: inset(0); transform: translateY(0) scale(1); } }
+    @keyframes reveal-glow { 0% { opacity: 0; } 35% { opacity: .7; } 100% { opacity: 0; } }
+
+    @media (max-width: 1090px) {
+      .page { width: min(950px, calc(100% - 56px)); }
+      .story-layout { grid-template-columns: 1fr; gap: 39px; padding: 43px 2% 35px; }
+      .story-copy { max-width: 600px; }
+      h1 { font-size: clamp(58px, 8vw, 75px); }
+      .story-intro { margin: 18px 0 21px; }
+      .art-column { width: min(100%, 620px); justify-self: center; }
+      .snowman-sticker { left: -18px; }
+    }
+
+    @media (max-width: 760px) {
+      .masthead { flex-wrap: wrap; padding-top: 9px; }
+      .head-tools { order: 2; gap: 7px; }
+      .site-nav { order: 3; width: 100%; height: 44px; justify-content: center; gap: clamp(13px, 4vw, 24px); border-top: 1px solid var(--line); }
+      .site-nav { overflow-x: auto; scrollbar-width: none; }
+      .site-nav::-webkit-scrollbar { display: none; }
+      .site-nav a { flex: 0 0 auto; white-space: nowrap; }
+      .edition { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .page { width: calc(100% - 34px); }
+      .masthead { min-height: 112px; flex-wrap: wrap; padding-top: 8px; }
+      .wordmark { gap: 9px; }
+      .wordmark-seal { width: 32px; height: 32px; font-size: 16px; }
+      .wordmark-name { font-size: 22px; }
+      .wordmark-note { font-size: 7px; letter-spacing: .11em; }
+      .head-tools { order: 2; gap: 8px; }
+      .site-nav { order: 3; width: 100%; height: 44px; justify-content: center; gap: clamp(12px, 4vw, 22px); border-top: 1px solid var(--line); }
+      .site-nav a { min-height: 44px; padding: 9px 0 7px; font-size: 8px; letter-spacing: .1em; }
+      .edition { display: none; }
+      .sound-toggle { min-height: 35px; gap: 6px; padding: 0 9px; font-size: 8px; }
+      .sound-icon { width: 17px; height: 17px; }
+      .head-tools .sound-toggle { width: 44px; min-height: 44px; justify-content: center; padding: 0; }
+      #snow-label, #sound-label, .theme-label { display: none; }
+      .theme-toggle { width: 44px; }
+      .site-nav { height: 44px; gap: clamp(12px, 4vw, 22px); }
+      .site-nav a { min-height: 44px; align-items: center; font-size: 8px; }
+      .story-layout { gap: 28px; padding: 34px 0 27px; }
+      .story-meta { margin-bottom: 18px; font-size: 8px; }
+      h1 { font-size: clamp(48px, 13vw, 64px); line-height: 1.01; }
+      .story-intro { max-width: 330px; margin: 15px 0 18px; font-size: 13px; line-height: 1.72; }
+      .to-card { min-height: 69px; gap: 10px; margin-bottom: 17px; padding: 10px 11px; }
+      .to-stamp { width: 37px; height: 37px; font-size: 18px; }
+      .to-name { font-size: 21px; }
+      .personalize-button { min-height: 44px; padding: 0 8px; font-size: 11px; }
+      .primary-button { min-height: 47px; gap: 11px; padding: 0 13px; font-size: 9px; }
+      .button-row { gap: 10px; }
+      .signature { font-size: 9px; }
+      .signature b { font-size: 15px; }
+      .personal-note { margin-top: 15px; padding: 14px 13px 12px; }
+      .personal-note-copy { font-size: 17px; }
+      .personal-note-footer { align-items: flex-start; flex-direction: column; }
+      .share-note { min-height: 42px; }
+      .journey-next { min-height: 44px; font-size: 8px; }
+      .note-form .primary-button { min-height: 44px; }
+      .back-button { min-height: 44px; padding: 0 10px; font-size: 8px; }
+      .art-frame { border-radius: 9px 9px 3px 3px; }
+      .art-frame::before { inset: 7px; }
+      .art-seal { top: 13px; right: 14px; width: 66px; height: 66px; font-size: 6px; }
+      .art-seal span { font-size: 18px; }
+      .snowman-sticker { bottom: 25px; left: -7px; width: 59px; height: 59px; font-size: 26px; }
+      .art-caption { margin-top: 11px; font-size: 7px; letter-spacing: .14em; }
+      .footer { min-height: 49px; font-size: 7px; letter-spacing: .08em; }
+      .footer-snow { display: none; }
+      .footer-brand { font-size: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="dear-you-polish.css">
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="page">
+    <header class="masthead">
+      <a class="wordmark logo-wordmark" href="#home" aria-label="Dear You home">
+        <img class="brand-logo brand-logo-light" src="dear_you_logo_vector.svg" alt="Dear You — Made with memories, just for you">
+        <img class="brand-logo brand-logo-dark" src="dear_you_logo_dark.svg" alt="Dear You — Made with memories, just for you">
+      </a>
+      <nav class="site-nav" aria-label="Keepsake pages">
+        <a href="index.html" aria-current="page">The note</a>
+        <a href="winter.html">Winter world</a>
+        <a href="wishes.html">Wish book</a>
+        <a href="create.html">Card studio</a>
+      </nav>
+      <div class="head-tools">
+        <span class="edition">A winter keepsake · no. 01</span>
+        <button class="sound-toggle motion-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Pause snowfall" title="Pause snowfall">
+          <span class="sound-icon" aria-hidden="true">❄</span>
+          <span id="snow-label">Snow on</span>
+        </button>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on little chimes">
+          <span class="sound-icon" aria-hidden="true">♪</span>
+          <span id="sound-label">Chimes off</span>
+        </button>
+        <button class="sound-toggle theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Turn on dark mode" title="Toggle dark mode">
+          <span class="sound-icon" id="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="story" id="home">
+      <p class="sr-only" id="status-message" aria-live="polite" aria-atomic="true"></p>
+      <div class="story-layout">
+        <section class="story-copy" aria-labelledby="story-title">
+          <p class="story-meta"><span class="meta-stem"></span><span id="story-meta-text">A small note for Christmas</span></p>
+          <h1 id="story-title">A little<br>holiday <em>magic.</em></h1>
+          <p class="story-intro" id="story-intro">A quiet little pause in the middle of the season. There’s a bit of winter magic here, saved especially for you.</p>
+
+          <div class="to-card" data-recipient-aria="A little something for " aria-label="A little something for Emma, with love">
+            <span class="to-stamp" data-recipient-initial aria-hidden="true">E</span>
+            <span class="to-copy">
+              <span class="to-label">A little something for</span>
+              <span class="to-name" data-recipient>Emma</span>
+            </span>
+            <button class="personalize-button" id="edit-note" type="button" aria-label="Personalize this note">edit this<br>note ✎</button>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" id="story-action" type="button" aria-controls="winter-art" aria-expanded="false">
+              <span id="action-label">Open your little note</span>
+              <span class="button-arrow" id="action-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="back-button" id="back-button" type="button">← Back to the note</button>
+            <span class="signature" id="signature"><span id="signature-prefix">sent with a little love</span><b data-sender>dear you</b></span>
+          </div>
+
+          <div class="personal-note" id="personal-note" aria-live="polite" aria-atomic="true">
+            <p class="personal-note-label">A note, just for you</p>
+            <p class="personal-note-copy" id="personal-note-copy" data-note tabindex="-1">I hope you find a little calm, a little wonder, and a warm light waiting for you in every winter day.</p>
+            <div class="personal-note-footer">
+              <span>With love, <b data-sender>dear you</b></span>
+              <button class="share-note" id="share-note" type="button">Copy a share link</button>
+            </div>
+          </div>
+          <a class="journey-next" id="continue-link" href="winter.html">Continue to the winter world <span aria-hidden="true">→</span></a>
+
+          <div class="wish-card" id="wish-card" aria-live="polite">
+            <div class="wish-head">
+              <span>A little wish for you</span>
+              <button class="wish-refresh" id="wish-refresh" type="button" aria-label="Give me another wish">↻</button>
+            </div>
+            <p class="wish-text" id="wish-text"></p>
+          </div>
+        </section>
+
+        <section class="art-column" id="winter-art" aria-label="An original little Christmas illustration">
+          <div class="art-frame">
+            <svg class="art-svg village-art" viewBox="0 0 640 530" role="img" aria-labelledby="village-title village-desc">
+              <title id="village-title">A snug winter village, illustrated for Emma</title>
+              <desc id="village-desc">A small red-roof cottage glows among snow-covered fir trees beneath the winter moon. A wrapped gift waits in the snow.</desc>
+              <defs>
+                <linearGradient id="village-sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#cbdcd3"/><stop offset="1" stop-color="#e7e8d8"/></linearGradient>
+                <linearGradient id="cottage-wall" x1="0" x2="1"><stop stop-color="#f4e5c5"/><stop offset="1" stop-color="#d9c39b"/></linearGradient>
+                <linearGradient id="gift-red" x1="0" x2="1"><stop stop-color="#a34a49"/><stop offset="1" stop-color="#773a3a"/></linearGradient>
+                <clipPath id="village-clip"><rect x="35" y="34" width="570" height="462" rx="8"/></clipPath>
+                <pattern id="tiny-stars" width="61" height="61" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r="1.1" fill="#fdf8e9" opacity=".65"/><circle cx="46" cy="41" r=".8" fill="#fff" opacity=".55"/><path d="M28 24v7m-3.5-3.5h7" stroke="#fff9e7" stroke-opacity=".42" stroke-width=".8"/></pattern>
+              </defs>
+              <g clip-path="url(#village-clip)">
+                <rect x="35" y="34" width="570" height="462" fill="url(#village-sky)"/>
+                <rect x="35" y="34" width="570" height="345" fill="url(#tiny-stars)"/>
+                <circle cx="468" cy="118" r="51" fill="#f4e5bd" opacity=".66"/>
+                <circle cx="477" cy="107" r="47" fill="#cfddd3" opacity=".58"/>
+                <path d="M35 290c72-43 127-21 184-3 71 22 119 8 178-20 62-29 139-15 208 20v113H35z" fill="#adc3b5" opacity=".7"/>
+                <path d="M35 343c79-37 151-14 217 11 67 26 132 13 190-16 61-30 119-19 163 6v151H35z" fill="#edf0e4"/>
+                <path d="M35 388c76-31 143-15 220 14 75 29 135 13 207-13 55-19 105-10 143 4v103H35z" fill="#f8f4e9"/>
+                <!-- distant firs -->
+                <g fill="#658372" opacity=".76">
+                  <path d="m105 344 47-102 47 102h-27l39 56H92l40-56z"/>
+                  <path d="m446 345 40-88 41 88h-23l33 48h-101l33-48z"/>
+                </g>
+                <!-- little cottage -->
+                <g>
+                  <path d="m223 309 98-91 105 91v108H223z" fill="url(#cottage-wall)" stroke="#786448" stroke-width="2"/>
+                  <path d="m205 310 116-108 123 108-15 14-108-94-101 93z" fill="#9f4d4a" stroke="#763c3b" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="m226 309 95-85 103 86" fill="none" stroke="#f7eddb" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M357 245v-42h27v64" fill="#b89b76" stroke="#715840" stroke-width="2"/>
+                  <path d="M354 205h34l-5-7h-24z" fill="#ece3d0"/>
+                  <rect x="243" y="329" width="37" height="45" rx="2" fill="#e6bd69" stroke="#765941" stroke-width="3"/>
+                  <path d="M261.5 331v41m-16-21h33" stroke="#876542" stroke-width="2"/>
+                  <rect x="305" y="339" width="39" height="69" rx="16" fill="#71513b" stroke="#56422f" stroke-width="2"/>
+                  <circle cx="335" cy="376" r="2" fill="#e9cc8d"/>
+                  <rect x="363" y="329" width="37" height="45" rx="2" fill="#e6bd69" stroke="#765941" stroke-width="3"/>
+                  <path d="M381.5 331v41m-16-21h33" stroke="#876542" stroke-width="2"/>
+                  <path d="M234 319h173" stroke="#f9efdd" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <!-- front firs -->
+                <g>
+                  <path d="m118 393 53-120 54 120h-31l44 64H104l45-64z" fill="#2e5b47"/>
+                  <path d="m476 398 49-108 50 108h-28l39 57H463l39-57z" fill="#315944"/>
+                  <path d="M124 366c22 8 46 8 67 0m-82 32c35 10 67 10 100 0m-99 35c35 10 67 10 99 0" fill="none" stroke="#e8eee0" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M483 373c22 8 42 8 62 0m-72 31c30 9 57 9 86 0m-83 34c29 9 53 9 79 0" fill="none" stroke="#e6eddf" stroke-width="7" stroke-linecap="round"/>
+                  <rect x="163" y="451" width="17" height="31" rx="3" fill="#76523a"/>
+                  <rect x="516" y="447" width="16" height="32" rx="3" fill="#76523a"/>
+                  <circle cx="152" cy="367" r="5" fill="#ce9a53"/><circle cx="185" cy="399" r="5" fill="#a84d4b"/><circle cx="168" cy="428" r="5" fill="#dfc47e"/>
+                  <circle cx="520" cy="371" r="5" fill="#dfc47e"/><circle cx="544" cy="406" r="5" fill="#a84d4b"/><circle cx="521" cy="431" r="5" fill="#c89152"/>
+                </g>
+                <!-- wrapped present -->
+                <g>
+                  <ellipse cx="322" cy="450" rx="61" ry="11" fill="#b4b6a2" opacity=".45"/>
+                  <rect x="283" y="389" width="77" height="59" rx="4" fill="url(#gift-red)" stroke="#f1d89b" stroke-width="2"/>
+                  <path d="M315 390h15v57h-15z" fill="#dfc27d"/>
+                  <path d="M285 411h73v12h-73z" fill="#dfc27d"/>
+                  <path d="M323 390c-25-15-20-33-7-29 8 3 11 17 13 29 3-17 15-31 22-21 9 13-12 22-24 24" fill="none" stroke="#e5c77e" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="323" cy="391" r="5" fill="#f0db9d"/>
+                </g>
+                <!-- tiny red bird -->
+                <g transform="translate(420 427)"><ellipse cx="0" cy="0" rx="13" ry="9" fill="#a94c49"/><circle cx="9" cy="-7" r="7" fill="#a94c49"/><path d="m15-7 10 3-10 3z" fill="#d5a75f"/><circle cx="10" cy="-9" r="1.1" fill="#272f26"/><path d="m-5 4-5 12 10-9" fill="#78483d"/></g>
+                <g fill="#fbf6e9"><circle class="flake" cx="127" cy="131" r="3"/><circle class="flake" cx="210" cy="102" r="2"/><circle class="flake" cx="302" cy="152" r="3"/><circle class="flake" cx="379" cy="93" r="2.4"/><circle class="flake" cx="546" cy="184" r="3"/><circle class="flake" cx="87" cy="224" r="2"/><circle class="flake" cx="443" cy="225" r="2"/><circle class="flake" cx="271" cy="267" r="2.4"/><circle class="flake" cx="585" cy="289" r="2"/><circle class="flake" cx="206" cy="186" r="1.8"/></g>
+                <path d="M35 475c91-25 169-8 238 12 96 28 201-20 332-8v25H35z" fill="#fffaf0" opacity=".82"/>
+              </g>
+              <rect x="35" y="34" width="570" height="462" rx="8" fill="none" stroke="#f8f4e8" stroke-width="4"/>
+              <path d="M58 53h126" stroke="#a64d4b" stroke-width="2" opacity=".52"/>
+              <text x="58" y="71" fill="#4c6452" font-family="Georgia,serif" font-size="9" font-style="italic" letter-spacing="1">a little snow, a little glow</text>
+            </svg>
+
+            <div class="globe-art">
+              <button class="globe-button" id="globe-button" type="button" tabindex="-1" aria-label="Swirl the snow in Emma's globe">
+                <svg viewBox="0 0 640 530" role="img" aria-labelledby="globe-title globe-desc">
+                  <title id="globe-title">Emma's snow globe</title>
+                  <desc id="globe-desc">Inside a glass globe, a tiny evergreen tree and glowing cottage rest beneath swirling snow.</desc>
+                  <defs>
+                    <radialGradient id="globe-glass" cx="35%" cy="24%" r="80%"><stop stop-color="#fffdf1" stop-opacity=".57"/><stop offset=".45" stop-color="#d3e6dc" stop-opacity=".23"/><stop offset="1" stop-color="#6f9882" stop-opacity=".39"/></radialGradient>
+                    <linearGradient id="globe-night" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#78988a"/><stop offset="1" stop-color="#496d5c"/></linearGradient>
+                    <linearGradient id="globe-base" x1="0" x2="1"><stop stop-color="#8b6841"/><stop offset=".5" stop-color="#c4a163"/><stop offset="1" stop-color="#76553a"/></linearGradient>
+                    <clipPath id="globe-window"><circle cx="320" cy="241" r="172"/></clipPath>
+                  </defs>
+                  <ellipse cx="320" cy="484" rx="167" ry="17" fill="#6d776a" opacity=".19"/>
+                  <g clip-path="url(#globe-window)">
+                    <circle cx="320" cy="241" r="173" fill="url(#globe-night)"/>
+                    <circle cx="418" cy="137" r="28" fill="#f1dfac" opacity=".9"/>
+                    <path d="M114 305 194 222l47 48 81-92 79 76 49-44 81 91v114H114z" fill="#73917e" opacity=".78"/>
+                    <path d="M94 349c65-31 113-23 164-3 44 17 81 10 126-9 55-23 112-14 169 10v68H94z" fill="#e9eee0"/>
+                    <path d="M111 374c54-16 100-8 147 8 45 16 90 10 132-3 58-18 104-10 153 4v47H111z" fill="#faf6e9"/>
+                    <!-- globe cottage -->
+                    <g>
+                      <path d="m318 317 35-32 38 32v43h-73z" fill="#e6d1a3"/>
+                      <path d="m310 319 43-40 47 40-8 7-39-32-35 31z" fill="#a24a48"/>
+                      <rect x="331" y="327" width="16" height="17" fill="#f4d88f"/><rect x="361" y="327" width="16" height="17" fill="#f4d88f"/>
+                      <path d="M349 339v21h14v-21" fill="#694b37"/>
+                    </g>
+                    <path d="m236 355 40-95 43 95h-23l33 49h-101l33-49z" fill="#244c38"/>
+                    <path d="M250 320c18 7 33 7 51 0m-66 28c26 8 50 8 74 0" fill="none" stroke="#e9eee1" stroke-width="6" stroke-linecap="round"/>
+                    <path d="m220 296 18-39 19 39h-11l15 23h-45l15-23z" fill="#326447"/>
+                    <path d="m390 292 17-38 18 38h-10l14 23h-43l14-23z" fill="#315b45"/>
+                    <g fill="#f8edc9"><circle class="globe-snow" cx="183" cy="165" r="3"/><circle class="globe-snow" cx="247" cy="135" r="2.4"/><circle class="globe-snow" cx="298" cy="176" r="3.4"/><circle class="globe-snow" cx="365" cy="202" r="2.4"/><circle class="globe-snow" cx="444" cy="177" r="3"/><circle class="globe-snow" cx="208" cy="232" r="2"/><circle class="globe-snow" cx="402" cy="258" r="2.4"/><circle class="globe-snow" cx="280" cy="292" r="2.2"/><circle class="globe-snow" cx="472" cy="281" r="2"/><circle class="globe-snow" cx="333" cy="221" r="1.9"/></g>
+                    <path d="M187 142c28-39 61-55 91-61" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="320" cy="241" r="174" fill="url(#globe-glass)" stroke="#a58a58" stroke-width="4"/>
+                  <circle cx="320" cy="241" r="167" fill="none" stroke="#fffaf0" stroke-opacity=".74" stroke-width="1.5"/>
+                  <path d="M179 144c23-31 45-45 70-53" fill="none" stroke="#fffdf5" stroke-width="4" stroke-linecap="round" opacity=".76"/>
+                  <path d="M466 207c7 20 8 39 4 57" fill="none" stroke="#fffdf5" stroke-width="2" stroke-linecap="round" opacity=".42"/>
+                  <path d="M202 402h236l-15 22H217z" fill="#bb9b62"/>
+                  <rect x="193" y="420" width="254" height="66" rx="12" fill="url(#globe-base)" stroke="#84653f" stroke-width="3"/>
+                  <path d="M207 434h226" stroke="#f4dfac" stroke-width="1" opacity=".65"/>
+                  <rect x="260" y="434" width="120" height="38" rx="3" fill="#f3e5bf" stroke="#ad8c52"/>
+                  <text x="320" y="449" fill="#6b5939" text-anchor="middle" font-family="Georgia,serif" font-size="7" letter-spacing="1.5">A LITTLE WORLD FOR</text>
+                  <text x="320" y="466" fill="#3a503f" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-style="italic">Emma</text>
+                </svg>
+              </button>
+            </div>
+
+            <div class="art-seal" aria-hidden="true">just for<span>you</span>✦</div>
+          </div>
+          <span class="snowman-sticker" aria-hidden="true">❄</span>
+          <p class="art-caption" id="art-caption">illustrated with a little wonder</p>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title" aria-describedby="note-dialog-help">
+      <form class="note-form" id="personalize-form">
+        <p class="eyebrow">A keepsake made personal</p>
+        <h2 id="note-dialog-title">Write your little note.</h2>
+        <p class="dialog-help" id="note-dialog-help">Your words stay on this device and travel in the share link you create.</p>
+        <label for="recipient-input">For</label>
+        <input id="recipient-input" name="recipient" maxlength="40" autocomplete="name" required>
+        <label for="sender-input">From</label>
+        <input id="sender-input" name="sender" maxlength="40" autocomplete="nickname" required>
+        <label for="message-input">Your message</label>
+        <textarea id="message-input" name="note" maxlength="280" rows="4" required></textarea>
+        <div class="dialog-actions">
+          <button class="back-button dialog-cancel" id="cancel-note" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save my note <span aria-hidden="true">✧</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="footer">
+      <span>A LITTLE THING TO KEEP</span>
+      <span class="footer-snow" aria-hidden="true">✳ &nbsp; ❄ &nbsp; ✳</span>
+      <span>Made with love by <span class="footer-brand">dear you</span></span>
+    </footer>
+  </div>
+
+  <script src="dear-you-pages.js"></script>
+  <script>
+    const story = document.querySelector('.story');
+    const storyMeta = document.querySelector('#story-meta-text');
+    const title = document.querySelector('#story-title');
+    const intro = document.querySelector('#story-intro');
+    const action = document.querySelector('#story-action');
+    const actionLabel = document.querySelector('#action-label');
+    const actionArrow = document.querySelector('#action-arrow');
+    const backButton = document.querySelector('#back-button');
+    const signaturePrefix = document.querySelector('#signature-prefix');
+    const caption = document.querySelector('#art-caption');
+    const globeButton = document.querySelector('#globe-button');
+    const wishCard = document.querySelector('#wish-card');
+    const wishText = document.querySelector('#wish-text');
+    const wishRefresh = document.querySelector('#wish-refresh');
+    const statusMessage = document.querySelector('#status-message');
+    const noteDialog = document.querySelector('#note-dialog');
+    const form = document.querySelector('#personalize-form');
+    const recipientInput = document.querySelector('#recipient-input');
+    const senderInput = document.querySelector('#sender-input');
+    const messageInput = document.querySelector('#message-input');
+    const shareButton = document.querySelector('#share-note');
+    let details = { ...window.DearYou.noteDetails };
+    let isOpen = false;
+    let wishIndex = -1;
+    let revealTimer;
+    const wishes = [
+      'May the little things keep finding you.',
+      'May there always be a light on when you come home.',
+      'May this season leave a little warmth in your pockets.',
+      'May the year ahead bring you reasons to look up.'
+    ];
+
+    document.querySelector('.to-card').setAttribute('aria-label', `A little something for ${details.recipient}, with love`);
+    document.querySelector('#village-title').textContent = `A snug winter village, illustrated for ${details.recipient}`;
+    document.querySelector('#globe-title').textContent = `${details.recipient}'s little winter world`;
+
+    function showWish() {
+      wishIndex = (wishIndex + 1) % wishes.length;
+      wishText.textContent = wishes[wishIndex];
+      wishCard.classList.add('is-visible');
+      statusMessage.textContent = `A wish for ${details.recipient}: ${wishes[wishIndex]}`;
+      window.DearYou.chime();
+    }
+
+    function swirlSnow() {
+      story.classList.remove('is-swirl');
+      void story.offsetWidth;
+      story.classList.add('is-swirl');
+      caption.textContent = `a little snow, all stirred up for ${details.recipient}`;
+      statusMessage.textContent = `Snow is swirling inside ${details.recipient}’s winter globe.`;
+      window.DearYou.chime();
+      window.setTimeout(() => story.classList.remove('is-swirl'), 2300);
+    }
+
+    function openKeepsake() {
+      isOpen = true;
+      story.classList.remove('is-opening');
+      void story.offsetWidth;
+      story.classList.add('is-opening', 'is-open');
+      window.clearTimeout(revealTimer);
+      revealTimer = window.setTimeout(() => story.classList.remove('is-opening'), 950);
+      statusMessage.textContent = `Keepsake opened. A little note for ${details.recipient} is inside.`;
+      storyMeta.textContent = 'Inside your little winter world';
+      title.innerHTML = 'Somewhere<br>soft and <em>snowy.</em>';
+      intro.textContent = `A little cottage, a quiet forest, and snow that dances whenever ${details.recipient} says hello.`;
+      actionLabel.textContent = 'Make a little wish';
+      actionArrow.textContent = '✧';
+      action.setAttribute('aria-expanded', 'true');
+      globeButton.removeAttribute('tabindex');
+      globeButton.removeAttribute('aria-hidden');
+      backButton.style.display = 'inline-flex';
+      signaturePrefix.textContent = 'a tiny world, sent by';
+      caption.textContent = 'tap the globe and let the snow dance';
+      window.DearYou.chime();
+    }
+
+    function returnToNote() {
+      isOpen = false;
+      story.classList.remove('is-open', 'is-swirl', 'is-opening');
+      statusMessage.textContent = 'Back to the opening note.';
+      storyMeta.textContent = 'A small note for Christmas';
+      title.innerHTML = 'A little<br>holiday <em>magic.</em>';
+      intro.textContent = 'A quiet little pause in the middle of the season. There’s a bit of winter magic here, saved especially for you.';
+      actionLabel.textContent = 'Open your little note';
+      actionArrow.textContent = '↗';
+      action.setAttribute('aria-expanded', 'false');
+      globeButton.setAttribute('tabindex', '-1');
+      globeButton.setAttribute('aria-hidden', 'true');
+      backButton.style.display = 'none';
+      signaturePrefix.textContent = 'sent with a little love';
+      caption.textContent = 'illustrated with a little wonder';
+      wishCard.classList.remove('is-visible');
+      wishIndex = -1;
+    }
+
+    function openEditor() {
+      recipientInput.value = details.recipient;
+      senderInput.value = details.sender;
+      messageInput.value = details.note;
+      noteDialog.showModal();
+      recipientInput.focus();
+    }
+
+    action.addEventListener('click', () => {
+      if (!isOpen) openKeepsake();
+      else showWish();
+    });
+    backButton.addEventListener('click', returnToNote);
+    globeButton.addEventListener('click', swirlSnow);
+    wishRefresh.addEventListener('click', showWish);
+    document.querySelector('#edit-note').addEventListener('click', openEditor);
+    document.querySelector('#cancel-note').addEventListener('click', () => noteDialog.close());
+    noteDialog.addEventListener('click', (event) => {
+      if (event.target === noteDialog) noteDialog.close();
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      details = window.DearYou.saveDetails({
+        recipient: recipientInput.value,
+        sender: senderInput.value,
+        note: messageInput.value
+      });
+      document.querySelector('.to-card').setAttribute('aria-label', `A little something for ${details.recipient}, with love`);
+      document.querySelector('#village-title').textContent = `A snug winter village, illustrated for ${details.recipient}`;
+      document.querySelector('#globe-title').textContent = `${details.recipient}'s little winter world`;
+      if (isOpen) intro.textContent = `A little cottage, a quiet forest, and snow that dances whenever ${details.recipient} says hello.`;
+      statusMessage.textContent = `Your note for ${details.recipient} is saved on this device.`;
+      noteDialog.close();
+    });
+    shareButton.addEventListener('click', async () => {
+      const copied = await window.DearYou.copyShareUrl(details);
+      shareButton.textContent = copied ? 'Link copied ✓' : 'Could not copy link';
+      statusMessage.textContent = copied ? 'A share link for your note was copied.' : 'Copying the share link did not work in this browser.';
+      window.setTimeout(() => { shareButton.textContent = 'Copy a share link'; }, 2200);
+    });
+  </script>
+</body>
+</html>

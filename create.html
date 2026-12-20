@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2ede3">
+  <meta name="description" content="Make a personal Christmas greeting card with your own words and artwork.">
+  <title>Make a Christmas Card · Dear You</title>
+  <link rel="stylesheet" href="dear-you-pages.css">
+  <link rel="stylesheet" href="card-studio.css">
+  <link rel="stylesheet" href="dear-you-polish.css">
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="page studio-page">
+    <header class="masthead">
+      <a class="wordmark logo-wordmark" href="index.html" aria-label="Dear You home">
+        <img class="brand-logo brand-logo-light" src="dear_you_logo_vector.svg" alt="Dear You — Made with memories, just for you">
+        <img class="brand-logo brand-logo-dark" src="dear_you_logo_dark.svg" alt="Dear You — Made with memories, just for you">
+      </a>
+      <nav class="site-nav" aria-label="Keepsake pages">
+        <a href="index.html">The note</a>
+        <a href="winter.html">Winter world</a>
+        <a href="wishes.html">Wish book</a>
+        <a href="create.html" aria-current="page">Card studio</a>
+      </nav>
+      <div class="head-tools">
+        <span class="edition">A winter keepsake · no. 04</span>
+        <button class="sound-toggle motion-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Pause snowfall" title="Pause snowfall">
+          <span class="sound-icon" aria-hidden="true">❄</span><span id="snow-label">Snow on</span>
+        </button>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on little chimes">
+          <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Chimes off</span>
+        </button>
+        <button class="sound-toggle theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Turn on dark mode" title="Toggle dark mode">
+          <span class="sound-icon" id="theme-icon" aria-hidden="true">☾</span><span class="theme-label" id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="studio-main">
+      <div class="studio-heading">
+        <div>
+          <p class="eyebrow">Chapter four · a little something to send</p>
+          <h1>Make it <em>yours.</em></h1>
+          <p class="studio-deck">Write a wish, add your own illustration, then send a little Christmas warmth.</p>
+        </div>
+        <a class="quiet-link" href="wishes.html">← Back to the wish book</a>
+      </div>
+
+      <nav class="builder-steps" aria-label="Card design steps">
+        <a class="builder-step" href="#message-step" data-builder-step="message" aria-current="step"><span>01</span> Message</a>
+        <i aria-hidden="true"></i>
+        <a class="builder-step" href="#color-step" data-builder-step="color"><span>02</span> Style</a>
+        <i aria-hidden="true"></i>
+        <a class="builder-step" href="#art-step" data-builder-step="art"><span>03</span> Artwork</a>
+        <i aria-hidden="true"></i>
+        <a class="builder-step" href="#preview-heading" data-builder-step="preview"><span>04</span> Preview & send</a>
+      </nav>
+
+      <div class="studio-layout">
+        <form class="studio-controls" id="card-form">
+          <fieldset class="studio-fieldset" id="message-step" data-step="message" tabindex="-1">
+            <legend><span class="step-number">01</span> Make it personal</legend>
+            <label for="card-recipient">Who is this card for?</label>
+            <input id="card-recipient" name="recipient" maxlength="40" autocomplete="name" required>
+            <label for="card-sender">Your name</label>
+            <input id="card-sender" name="sender" maxlength="40" autocomplete="nickname" required>
+            <label for="card-message">Your Christmas wish</label>
+            <textarea id="card-message" name="message" maxlength="280" rows="4" required></textarea>
+            <div class="field-note"><span>Keep it heartfelt and short.</span><span id="message-count">0 / 280</span></div>
+          </fieldset>
+
+          <fieldset class="studio-fieldset" id="color-step" data-step="color" tabindex="-1">
+            <legend><span class="step-number">02</span> Choose a card color</legend>
+            <div class="theme-options" role="radiogroup" aria-label="Card color">
+              <button class="theme-option" type="button" data-card-theme="pine" role="radio" aria-checked="true"><span class="theme-swatch swatch-pine"></span><span>Evergreen</span></button>
+              <button class="theme-option" type="button" data-card-theme="berry" role="radio" aria-checked="false"><span class="theme-swatch swatch-berry"></span><span>Berry & gold</span></button>
+              <button class="theme-option" type="button" data-card-theme="midnight" role="radio" aria-checked="false"><span class="theme-swatch swatch-midnight"></span><span>Winter night</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="studio-fieldset illustration-fieldset" id="art-step" data-step="art" tabindex="-1">
+            <legend><span class="step-number">03</span> Pick your illustration</legend>
+            <div class="illustration-options" role="radiogroup" aria-label="Card illustration">
+              <button class="illustration-option" type="button" data-card-art="globe" role="radio" aria-checked="true"><img alt="" id="art-thumb-globe"><span>Snow globe</span></button>
+              <button class="illustration-option" type="button" data-card-art="village" role="radio" aria-checked="false"><img alt="" id="art-thumb-village"><span>Little village</span></button>
+              <button class="illustration-option" type="button" data-card-art="forest" role="radio" aria-checked="false"><img alt="" id="art-thumb-forest"><span>Winter forest</span></button>
+              <button class="illustration-option" type="button" data-card-art="santa" role="radio" aria-checked="false"><img alt="" id="art-thumb-santa"><span>Santa Claus</span></button>
+            </div>
+            <label class="upload-art" for="art-upload"><span aria-hidden="true">＋</span><span>Use your own illustration</span><input id="art-upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <p class="upload-hint" id="upload-hint">PNG, JPG, or WebP · your image stays in this browser.</p>
+            <div class="fit-options" id="image-fit-options" hidden>
+              <span>Show your image</span>
+              <div role="group" aria-label="How to fit your uploaded illustration">
+                <button type="button" data-image-fit="cover" aria-pressed="true">Fill card</button>
+                <button type="button" data-image-fit="contain" aria-pressed="false">Show all</button>
+              </div>
+            </div>
+            <button class="remove-art" id="remove-art" type="button" hidden>Remove uploaded image</button>
+          </fieldset>
+        </form>
+
+        <section class="studio-preview" aria-labelledby="preview-heading">
+          <div class="preview-topline"><div><p class="preview-kicker">A little preview</p><h2 id="preview-heading">Your card</h2></div><div class="preview-meta"><span class="preview-live"><i aria-hidden="true"></i> Live preview</span><span class="preview-size">Portrait · 1200 × 1600 px</span></div></div>
+          <article class="greeting-card" id="greeting-card" data-card-theme="pine" aria-label="Preview of your Christmas greeting card">
+            <div class="card-inner">
+              <div class="card-top"><span class="card-star" aria-hidden="true">✳</span><p>Season’s greetings</p><span class="card-star" aria-hidden="true">✳</span></div>
+              <div class="card-art"><img id="art-preview" alt="A little winter snow globe illustration"><img class="card-watermark" src="dear_you_logo_vector.svg" alt="" aria-hidden="true"></div>
+              <div class="card-copy">
+                <p class="card-to">For <span id="preview-recipient">Emma</span>,</p>
+                <p class="card-message" id="preview-message">I hope you find a little calm, a little wonder, and a warm light waiting for you in every winter day.</p>
+                <p class="card-from">With love, <strong id="preview-sender">dear you</strong></p>
+              </div>
+              <div class="card-bottom"><span>MADE WITH LOVE</span><span class="card-brand-watermark">dear you ✧</span></div>
+            </div>
+          </article>
+
+          <div class="studio-actions">
+            <button class="primary-button download-button" id="download-card" type="button"><span aria-hidden="true">↓</span> Download PNG</button>
+            <button class="send-button" id="send-card" type="button"><span aria-hidden="true">↗</span> Send greeting</button>
+            <button class="copy-link-button" id="copy-card-link" type="button">Copy a card link</button>
+          </div>
+          <p class="studio-footnote">Your finished card downloads as a crisp image. Share the link, or attach the PNG in a message.</p>
+          <p class="studio-status" id="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>A LITTLE THING TO KEEP</span><span class="footer-snow" aria-hidden="true">✳ &nbsp; ❄ &nbsp; ✳</span>
+      <span>Made with love by <span class="footer-brand">dear you</span></span>
+    </footer>
+  </div>
+  <script src="dear-you-logo-data.js"></script>
+  <script src="dear-you-pages.js"></script>
+  <script>
+    const form = document.querySelector('#card-form');
+    const recipientInput = document.querySelector('#card-recipient');
+    const senderInput = document.querySelector('#card-sender');
+    const messageInput = document.querySelector('#card-message');
+    const messageCount = document.querySelector('#message-count');
+    const previewRecipient = document.querySelector('#preview-recipient');
+    const previewSender = document.querySelector('#preview-sender');
+    const previewMessage = document.querySelector('#preview-message');
+    const previewImage = document.querySelector('#art-preview');
+    const greetingCard = document.querySelector('#greeting-card');
+    const uploadInput = document.querySelector('#art-upload');
+    const uploadHint = document.querySelector('#upload-hint');
+    const removeArtButton = document.querySelector('#remove-art');
+    const fitOptions = document.querySelector('#image-fit-options');
+    const fitButtons = [...document.querySelectorAll('[data-image-fit]')];
+    const status = document.querySelector('#status-message');
+    const downloadButton = document.querySelector('#download-card');
+    const themeButtons = [...document.querySelectorAll('.theme-option')];
+    const artButtons = [...document.querySelectorAll('.illustration-option')];
+    const palettes = {
+      pine: { outer: '#244b3b', inner: '#f8f1df', ink: '#263d31', accent: '#a64d4b', gold: '#c9a55e' },
+      berry: { outer: '#884542', inner: '#fbf0df', ink: '#4c3431', accent: '#315343', gold: '#d8b66e' },
+      midnight: { outer: '#293b53', inner: '#f2f0e8', ink: '#273648', accent: '#8c4c52', gold: '#d7c084' }
+    };
+    const builderStepLinks = [...document.querySelectorAll('.builder-step')];
+    const start = { ...window.DearYou.noteDetails };
+    let card = { recipient: start.recipient, sender: start.sender, message: start.note, theme: 'pine', art: 'globe', fit: 'cover' };
+    let uploadedImageUrl = '';
+    let uploadedImageName = '';
+
+    function setActiveStep(step) {
+      builderStepLinks.forEach((link) => {
+        if (link.dataset.builderStep === step) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    function enableRadioArrowKeys(buttons) {
+      buttons.forEach((button, index) => button.addEventListener('keydown', (event) => {
+        const previous = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+        const next = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+        const targetIndex = event.key === 'Home' ? 0 : (event.key === 'End' ? buttons.length - 1 : (previous ? (index - 1 + buttons.length) % buttons.length : (next ? (index + 1) % buttons.length : index)));
+        if (targetIndex === index) return;
+        event.preventDefault();
+        buttons[targetIndex].focus();
+        buttons[targetIndex].click();
+      }));
+    }
+
+    function illustrationSvg(kind) {
+      const globe = kind === 'globe';
+      const forest = kind === 'forest';
+      const santa = kind === 'santa';
+      const sky = forest ? '#a9bcb1' : (globe ? '#799488' : '#d6e0d4');
+      const skyBottom = forest ? '#e4e7da' : (globe ? '#c9d7c8' : '#f0eadc');
+      const tree = forest ? '#254b3b' : '#315746';
+      const cottage = forest || santa ? '' : `<g><path d="M365 350h170v137H365z" fill="#dfc899"/><path d="m348 354 101-91 105 91-17 14-88-75-85 76z" fill="#a44c49"/><path d="M390 386h33v37h-33zm82 0h33v37h-33z" fill="#efcf81"/><path d="M437 416h29v71h-29z" fill="#775a3e"/><path d="M440 287v-49h24v63" fill="#825846"/></g>`;
+      const trees = forest
+        ? `<g fill="${tree}"><path d="m95 476 95-220 95 220h-52l74 104H73l74-104z"/><path d="m692 479 102-245 102 245h-57l78 101H670l78-101z"/><path d="m238 488 77-176 78 176h-44l62 91H219l62-91z"/><path d="m526 481 69-158 70 158h-39l55 88H510l55-88z"/></g>`
+        : `<g fill="${tree}"><path d="m124 440 65-157 66 157h-37l53 75H108l53-75z"/><path d="m621 445 80-192 80 192h-46l64 85H603l64-85z"/><path d="m748 447 59-139 60 139h-34l47 65H735l47-65z"/></g>`;
+      const globeShell = globe ? `<circle cx="500" cy="330" r="251" fill="rgba(241,247,234,.18)" stroke="#eee5ce" stroke-width="7"/><circle cx="500" cy="330" r="238" fill="none" stroke="rgba(255,255,255,.68)" stroke-width="2"/><path d="M302 549h396l-34 30H336z" fill="#ad8d5b"/><rect x="286" y="573" width="428" height="78" rx="18" fill="#846548"/><path d="M307 591h386" stroke="#ead8ad" stroke-width="3" opacity=".6"/>` : '';
+      const ground = globe ? `<path d="M264 433c100-58 202-45 293-12 75 27 130 28 195-7v138H248z" fill="#f5f1e5"/>` : `<path d="M0 460c144-61 256-22 356 12 128 43 231 8 345-26 110-33 201-10 299 18v136H0z" fill="#f4f0e5"/>`;
+      const santaFigure = santa ? `<g><ellipse cx="500" cy="544" rx="150" ry="26" fill="#657b6f" opacity=".2"/><path d="M354 566c7-116 63-173 146-173s139 57 146 173z" fill="#a94745"/><path d="M388 471h224v41H388z" fill="#35443a"/><rect x="476" y="469" width="48" height="45" rx="5" fill="#d7b56d"/><rect x="492" y="481" width="16" height="20" rx="3" fill="#35443a"/><circle cx="500" cy="295" r="101" fill="#f2c9aa"/><path d="M398 274c8-104 70-154 147-132 37 11 69 39 80 84-51-21-91-21-126-5-28 13-59 34-101 53z" fill="#a94342"/><path d="M405 258c66-31 145-43 216-15 16 7 23 24 14 37-8 13-23 17-38 11-65-23-130-13-184 12-16 7-31 1-37-12-6-13 1-26 29-33z" fill="#fff8e8" stroke="#e7dfcb" stroke-width="4"/><circle cx="614" cy="181" r="26" fill="#fff8e8"/><path d="M418 333c-4 88 33 152 82 184 49-32 86-96 82-184-22 21-49 29-82 24-33 5-60-3-82-24z" fill="#fff8e8" stroke="#e4dfd1" stroke-width="4"/><path d="M430 335c19 4 34-1 48-15 11-12 22-12 33 0 14 14 29 19 48 15-9 30-30 41-64 30-34 11-55 0-65-30z" fill="#fffaf0"/><circle cx="464" cy="292" r="6" fill="#443a35"/><circle cx="536" cy="292" r="6" fill="#443a35"/><ellipse cx="500" cy="316" rx="13" ry="10" fill="#d88474"/><path d="M457 276q12-11 24-2m38 0q12-9 24 2" fill="none" stroke="#fff9ed" stroke-width="8" stroke-linecap="round"/><path d="M402 405c31-19 53-25 76-23m44 0c23-2 45 4 76 23" fill="none" stroke="#fff8e8" stroke-width="15" stroke-linecap="round"/><circle cx="500" cy="426" r="6" fill="#f2d78c"/><circle cx="500" cy="450" r="6" fill="#f2d78c"/></g>` : '';
+      const scene = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${skyBottom}"/></linearGradient><clipPath id="globeClip"><circle cx="500" cy="330" r="235"/></clipPath></defs><rect width="1000" height="620" fill="url(#sky)"/><circle cx="755" cy="122" r="39" fill="#f6e5b7" opacity=".92"/><path d="m0 383 176-143 94 76 146-149 152 131 116-101 156 134 160-91v204H0z" fill="#7f9b8c" opacity=".54"/><path d="m0 425 117-62 120 49 130-89 133 91 137-69 127 66 110-48 126 71v84H0z" fill="#9aafa0" opacity=".7"/>${ground}${trees}${cottage}${santaFigure}<g fill="#fffdf4" opacity=".94"><circle cx="154" cy="132" r="4"/><circle cx="273" cy="187" r="3"/><circle cx="378" cy="110" r="4"/><circle cx="520" cy="170" r="3"/><circle cx="615" cy="111" r="5"/><circle cx="832" cy="197" r="4"/><circle cx="913" cy="94" r="3"/><circle cx="345" cy="306" r="3"/><circle cx="702" cy="333" r="4"/></g>${globeShell}${forest ? '<path d="M0 553h1000v67H0z" fill="#f7f3e8" opacity=".5"/>' : ''}</svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(scene)}`;
+    }
+
+    function setArt(kind) {
+      card.art = kind;
+      artButtons.forEach((button) => button.setAttribute('aria-checked', String(button.dataset.cardArt === kind)));
+      if (!uploadedImageUrl) {
+        previewImage.src = illustrationSvg(kind);
+        previewImage.alt = `${kind === 'globe' ? 'A snow globe' : kind === 'village' ? 'A little winter village' : kind === 'santa' ? 'Santa Claus in a red winter coat' : 'An evergreen winter forest'} illustration`;
+        previewImage.style.objectFit = 'cover';
+      }
+      fitOptions.hidden = kind !== 'upload';
+      persistCard();
+    }
+
+    function setImageFit(fit) {
+      card.fit = fit;
+      previewImage.style.objectFit = fit;
+      fitButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.imageFit === fit)));
+      persistCard();
+    }
+
+    function updatePreview() {
+      card.recipient = recipientInput.value.trim() || 'Someone lovely';
+      card.sender = senderInput.value.trim() || 'dear you';
+      card.message = messageInput.value.trim() || 'Wishing you a little warmth and wonder this Christmas.';
+      previewRecipient.textContent = card.recipient;
+      previewSender.textContent = card.sender;
+      previewMessage.textContent = card.message;
+      messageCount.textContent = `${messageInput.value.length} / 280`;
+      greetingCard.dataset.cardTheme = card.theme;
+      persistCard();
+    }
+
+    function persistCard() {
+      card.theme = greetingCard.dataset.cardTheme || card.theme;
+      const saved = { ...card, art: card.art === 'upload' ? 'globe' : card.art };
+      try { localStorage.setItem('dear-you-card', JSON.stringify(saved)); } catch {}
+    }
+
+    function chooseTheme(theme) {
+      card.theme = theme;
+      greetingCard.dataset.cardTheme = theme;
+      themeButtons.forEach((button) => button.setAttribute('aria-checked', String(button.dataset.cardTheme === theme)));
+      persistCard();
+    }
+
+    function lineWrap(context, text, x, y, width, lineHeight) {
+      const words = text.split(/\s+/);
+      let line = '';
+      let row = 0;
+      words.forEach((word) => {
+        const test = line ? `${line} ${word}` : word;
+        if (line && context.measureText(test).width > width) {
+          context.fillText(line, x, y + row * lineHeight);
+          row += 1;
+          line = word;
+        } else line = test;
+      });
+      if (line) context.fillText(line, x, y + row * lineHeight);
+      return row + 1;
+    }
+
+    function drawCover(context, image, x, y, width, height) {
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+      const drawWidth = image.naturalWidth * scale;
+      const drawHeight = image.naturalHeight * scale;
+      context.save();
+      context.beginPath();
+      context.rect(x, y, width, height);
+      context.clip();
+      context.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+      context.restore();
+    }
+
+    function drawInside(context, image, x, y, width, height, background) {
+      const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+      const drawWidth = image.naturalWidth * scale;
+      const drawHeight = image.naturalHeight * scale;
+      context.fillStyle = background;
+      context.fillRect(x, y, width, height);
+      context.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+    }
+
+    async function getCardBlob() {
+      const image = new Image();
+      image.src = previewImage.src;
+      const watermarkImage = new Image();
+      watermarkImage.src = window.dearYouLogoData;
+      await image.decode();
+      let hasLogoWatermark = true;
+      try { await watermarkImage.decode(); } catch { hasLogoWatermark = false; }
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 1600;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('This browser could not start the card image renderer.');
+      const palette = palettes[card.theme];
+      context.fillStyle = palette.outer;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = palette.inner;
+      context.fillRect(40, 40, 1120, 1520);
+      context.strokeStyle = palette.gold;
+      context.lineWidth = 3;
+      context.strokeRect(60, 60, 1080, 1480);
+      context.fillStyle = palette.accent;
+      context.font = 'bold 22px Arial, sans-serif';
+      context.textAlign = 'center';
+      context.letterSpacing = '5px';
+      context.fillText('✳  SEASON’S GREETINGS  ✳', 600, 135);
+      context.letterSpacing = '0px';
+      context.fillStyle = '#ffffff';
+      context.fillRect(105, 184, 990, 568);
+      context.save();
+      context.beginPath();
+      context.rect(112, 191, 976, 554);
+      context.clip();
+      if (card.fit === 'contain' && uploadedImageUrl) drawInside(context, image, 112, 191, 976, 554, palette.inner);
+      else drawCover(context, image, 112, 191, 976, 554);
+      context.fillStyle = 'rgba(255, 250, 238, .88)';
+      context.fillRect(933, 666, 144, 78);
+      if (hasLogoWatermark) context.drawImage(watermarkImage, 939, 671, 132, 68);
+      else {
+        context.fillStyle = '#3a1c08';
+        context.font = 'italic 26px Georgia, serif';
+        context.textAlign = 'center';
+        context.fillText('dear you', 1005, 716);
+        context.font = '10px Arial, sans-serif';
+        context.fillText('MADE WITH MEMORIES', 1005, 730);
+      }
+      context.restore();
+      context.textAlign = 'center';
+      context.fillStyle = palette.accent;
+      context.font = 'italic 42px Georgia, serif';
+      context.fillText(`For ${card.recipient},`, 600, 850);
+      context.fillStyle = palette.ink;
+      context.font = 'italic 36px Georgia, serif';
+      const rows = lineWrap(context, card.message, 600, 925, 920, 48);
+      context.fillStyle = palette.ink;
+      context.font = '24px Georgia, serif';
+      const signoffY = Math.min(1350, 970 + rows * 48);
+      context.fillText('With love,', 600, signoffY);
+      context.fillStyle = palette.accent;
+      context.font = 'italic 39px Georgia, serif';
+      context.fillText(card.sender, 600, Math.min(1405, signoffY + 53));
+      context.fillStyle = palette.gold;
+      context.font = 'bold 16px Arial, sans-serif';
+      context.letterSpacing = '4px';
+      context.fillText('MADE WITH LOVE   ·   DEAR YOU', 600, 1472);
+      context.letterSpacing = '0px';
+      return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Could not make the image.')), 'image/png'));
+    }
+
+    function getCardLink() {
+      const link = new URL('create.html', window.location.href);
+      link.search = new URLSearchParams({
+        to: recipientInput.value.trim() || 'Someone lovely',
+        from: senderInput.value.trim() || 'dear you',
+        message: messageInput.value.trim() || 'Wishing you a little warmth and wonder this Christmas.',
+        theme: card.theme,
+        art: uploadedImageUrl ? card.art : card.art
+      }).toString();
+      return link.toString();
+    }
+
+    async function downloadPng(blob) {
+      const cardBlob = blob || await getCardBlob();
+      const downloadUrl = URL.createObjectURL(cardBlob);
+      const anchor = document.createElement('a');
+      anchor.href = downloadUrl;
+      anchor.download = `christmas-card-for-${(recipientInput.value.trim() || 'you').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'you'}.png`;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      downloadButton.innerHTML = '<span aria-hidden="true">✓</span> Downloaded';
+      window.setTimeout(() => { downloadButton.innerHTML = '<span aria-hidden="true">↓</span> Download PNG'; }, 2200);
+      status.textContent = 'Your Christmas greeting card downloaded as a PNG.';
+    }
+
+    function drawThumbnails() {
+      ['globe', 'village', 'forest', 'santa'].forEach((kind) => {
+        const thumbnail = document.querySelector(`#art-thumb-${kind}`);
+        thumbnail.src = illustrationSvg(kind);
+      });
+    }
+
+    function loadSavedCard() {
+      let stored = {};
+      try { stored = JSON.parse(localStorage.getItem('dear-you-card') || '{}'); } catch {}
+      const params = new URLSearchParams(window.location.search);
+      card = {
+        recipient: params.get('to') || stored.recipient || start.recipient,
+        sender: params.get('from') || stored.sender || start.sender,
+        message: params.get('message') || params.get('note') || stored.message || start.note,
+        theme: params.get('theme') || stored.theme || 'pine',
+        art: params.get('art') || stored.art || 'globe',
+        fit: params.get('fit') || stored.fit || 'cover'
+      };
+      recipientInput.value = card.recipient;
+      senderInput.value = card.sender;
+      messageInput.value = card.message;
+      chooseTheme(palettes[card.theme] ? card.theme : 'pine');
+      setArt(['globe', 'village', 'forest', 'santa'].includes(card.art) ? card.art : 'globe');
+      setImageFit('cover');
+      updatePreview();
+    }
+
+    drawThumbnails();
+    loadSavedCard();
+    setActiveStep('message');
+    builderStepLinks.forEach((link) => link.addEventListener('click', () => setActiveStep(link.dataset.builderStep)));
+    document.querySelectorAll('.studio-fieldset').forEach((fieldset) => {
+      fieldset.addEventListener('focusin', () => setActiveStep(fieldset.dataset.step));
+      fieldset.addEventListener('click', () => setActiveStep(fieldset.dataset.step));
+    });
+    enableRadioArrowKeys(themeButtons);
+    enableRadioArrowKeys(artButtons);
+    form.addEventListener('input', updatePreview);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    themeButtons.forEach((button) => button.addEventListener('click', () => chooseTheme(button.dataset.cardTheme)));
+    fitButtons.forEach((button) => button.addEventListener('click', () => setImageFit(button.dataset.imageFit)));
+    artButtons.forEach((button) => button.addEventListener('click', () => {
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
+      uploadedImageUrl = '';
+      uploadedImageName = '';
+      uploadInput.value = '';
+      uploadHint.textContent = 'PNG, JPG, or WebP · your image stays in this browser.';
+      removeArtButton.hidden = true;
+      setArt(button.dataset.cardArt);
+    }));
+    uploadInput.addEventListener('change', () => {
+      const file = uploadInput.files?.[0];
+      if (!file) return;
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+        status.textContent = 'Choose a PNG, JPG, or WebP image.';
+        uploadInput.value = '';
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        status.textContent = 'Choose an image smaller than 15 MB for a smoother preview and download.';
+        uploadInput.value = '';
+        return;
+      }
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
+      uploadedImageUrl = URL.createObjectURL(file);
+      uploadedImageName = file.name;
+      card.art = 'upload';
+      artButtons.forEach((button) => button.setAttribute('aria-checked', 'false'));
+      previewImage.src = uploadedImageUrl;
+      previewImage.alt = `Your uploaded illustration: ${file.name}`;
+      previewImage.style.objectFit = card.fit;
+      fitOptions.hidden = false;
+      fitButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.imageFit === card.fit)));
+      uploadHint.textContent = `${uploadedImageName} · saved for this card preview.`;
+      removeArtButton.hidden = false;
+      status.textContent = 'Your illustration has been added to the card preview.';
+    });
+    removeArtButton.addEventListener('click', () => {
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
+      uploadedImageUrl = '';
+      uploadedImageName = '';
+      uploadInput.value = '';
+      uploadHint.textContent = 'PNG, JPG, or WebP · your image stays in this browser.';
+      removeArtButton.hidden = true;
+      setArt('globe');
+      setImageFit('cover');
+      status.textContent = 'Back to the snow globe illustration.';
+    });
+    document.querySelector('#download-card').addEventListener('click', async () => {
+      try { await downloadPng(); }
+      catch (error) {
+        console.error('Christmas card export failed:', error);
+        status.textContent = error?.name === 'SecurityError'
+          ? 'The browser blocked one of the card images. Choose an illustration from this page or try downloading from a hosted copy.'
+          : 'The card could not be downloaded. Please try again or choose another illustration.';
+      }
+    });
+    document.querySelector('#copy-card-link').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      if (window.location.protocol === 'file:') {
+        button.textContent = 'Host to share a link';
+        status.textContent = 'This local preview link only opens on your device. Download the PNG to share it now; hosted links can be shared with anyone.';
+        window.setTimeout(() => { button.textContent = 'Copy a card link'; }, 2600);
+        return;
+      }
+      const copied = await window.DearYou.copyText(getCardLink());
+      button.textContent = copied ? 'Card link copied ✓' : 'Could not copy link';
+      status.textContent = copied ? (uploadedImageUrl ? 'Card link copied. Download the PNG too to include your uploaded illustration.' : 'A link to your greeting card was copied.') : 'Copying the card link did not work in this browser.';
+      window.setTimeout(() => { button.textContent = 'Copy a card link'; }, 2200);
+    });
+    document.querySelector('#send-card').addEventListener('click', async () => {
+      const shareUrl = getCardLink();
+      const shareText = `A Christmas greeting for ${recipientInput.value.trim() || 'you'} from ${senderInput.value.trim() || 'dear you'}.`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'A Christmas greeting', text: shareText, url: shareUrl });
+          status.textContent = uploadedImageUrl ? 'Your greeting link is ready. Attach the downloaded PNG too to include your uploaded illustration.' : 'Your greeting link is ready to send.';
+          return;
+        }
+        await downloadPng();
+        if (window.location.protocol === 'file:') {
+          status.textContent = 'Card downloaded. Attach the PNG to your message; a hosted version is needed for shareable card links.';
+          return;
+        }
+        const copied = await window.DearYou.copyText(shareUrl);
+        if (copied) {
+          status.textContent = uploadedImageUrl ? 'Card downloaded and link copied. Attach the PNG to include your uploaded illustration.' : 'Card downloaded and a share link copied.';
+        } else status.textContent = 'Card downloaded. You can attach the PNG in a message.';
+      } catch (error) {
+        if (error?.name !== 'AbortError') status.textContent = 'The greeting could not be shared from this browser. Download the PNG and attach it to a message.';
+      }
+    });
+  </script>
+</body>
+</html>
