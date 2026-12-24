@@ -3,125 +3,246 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2ede3">
-  <meta name="description" content="Step inside Emma's little winter world, a snow globe from dear you.">
-  <title>Winter World · Dear You</title>
+  <meta name="theme-color" content="#f58d86">
+  <meta name="description" content="Shake a snow globe from Dear You and watch three little winter worlds wake up.">
+  <title>The snow globe · Dear You</title>
+  <script>try { if (localStorage.getItem('dear-you-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500..700&family=Figtree:wght@400..700&display=swap">
   <link rel="stylesheet" href="dear-you-pages.css">
-  <link rel="stylesheet" href="dear-you-polish.css">
 </head>
-<body>
-  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
-  <div class="page">
-    <header class="masthead">
-      <a class="wordmark logo-wordmark" href="index.html" aria-label="Dear You home">
-        <img class="brand-logo brand-logo-light" src="dear_you_logo_vector.svg" alt="Dear You — Made with memories, just for you">
-        <img class="brand-logo brand-logo-dark" src="dear_you_logo_dark.svg" alt="Dear You — Made with memories, just for you">
-      </a>
-      <nav class="site-nav" aria-label="Keepsake pages">
-        <a href="index.html">The note</a>
-        <a href="winter.html" aria-current="page">Winter world</a>
-        <a href="wishes.html">Wish book</a>
-        <a href="create.html">Card studio</a>
-      </nav>
-      <div class="head-tools">
-        <span class="edition">A winter keepsake · no. 02</span>
-        <button class="sound-toggle motion-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Pause snowfall" title="Pause snowfall">
-          <span class="sound-icon" aria-hidden="true">❄</span><span id="snow-label">Snow on</span>
-        </button>
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on little chimes">
-          <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Chimes off</span>
-        </button>
-        <button class="sound-toggle theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Turn on dark mode" title="Toggle dark mode">
-          <span class="sound-icon" id="theme-icon" aria-hidden="true">☾</span><span class="theme-label" id="theme-label">Dark mode</span>
-        </button>
-      </div>
-    </header>
+<body class="on-wall">
+  <canvas id="snowfall" data-density=".35" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Dear You home">
+      <img class="logo-light" src="dear_you_logo_vector.svg" alt="Dear You. Made with memories, just for you" width="1462" height="748">
+      <img class="logo-dark" src="dear_you_logo_dark.svg" alt="Dear You. Made with memories, just for you" width="1462" height="748">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">The letter</a>
+      <a href="winter.html" aria-current="page">Snow globe</a>
+      <a href="wishes.html">Wish tree</a>
+      <a href="create.html">Card studio</a>
+    </nav>
+    <div class="tools" id="tools"></div>
+  </header>
 
-    <main class="world-page">
-      <div class="feature-layout">
-        <section class="feature-copy" aria-labelledby="world-heading">
-          <p class="eyebrow">Chapter two · a world in a snow globe</p>
-          <h1 id="world-heading">Somewhere<br>soft and <em>snowy.</em></h1>
-          <p class="feature-intro">A little cottage, a quiet forest, and snow that dances whenever <span data-recipient>Emma</span> says hello. Give the globe a gentle shake and watch your winter world wake up.</p>
-          <div class="feature-actions">
-            <button class="primary-button" id="shake-button" type="button">Give the globe a shake <span aria-hidden="true">✧</span></button>
-            <a class="quiet-link" href="wishes.html">Continue to the wish book →</a>
+  <main>
+    <section class="hero wall" aria-labelledby="world-heading">
+      <div class="wall-garland" data-art="garland" aria-hidden="true"></div>
+      <div class="shelf" aria-hidden="true"></div>
+      <div class="shelf-things" aria-hidden="true">
+        <div class="candles" data-art="candles"></div>
+        <div class="pile" data-art="letters"></div>
+        <div class="mug" data-art="mug"></div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="world-heading">A whole winter that fits on a shelf</h1>
+          <p class="lead">Drag the globe to stir up the snow for <span data-recipient>Emma</span>. The harder you shake, the longer it falls.</p>
+          <div class="segments" role="radiogroup" aria-label="World inside the globe">
+            <button type="button" role="radio" data-world="village" aria-checked="true">Post village</button>
+            <button type="button" role="radio" data-world="forest" aria-checked="false">Deer forest</button>
+            <button type="button" role="radio" data-world="northpole" aria-checked="false">North Pole</button>
+          </div>
+          <div class="row">
+            <button class="btn gold" id="shake-button" type="button">Shake the globe</button>
+            <button class="btn plain" id="music-button" type="button">Wind the music box</button>
           </div>
           <p class="sr-only" id="status-message" aria-live="polite" aria-atomic="true"></p>
-        </section>
+        </div>
 
-        <section class="world-card" id="world-card" aria-label="Interactive snow globe illustration">
-          <button class="world-globe" id="world-globe" type="button" data-recipient-aria="Swirl the snow inside " aria-label="Swirl the snow inside Emma's winter globe">
-            <svg viewBox="0 0 640 530" role="img" aria-labelledby="globe-title globe-description">
-              <title id="globe-title">Emma's little winter world</title>
-              <desc id="globe-description">A glass snow globe holds a tiny pine forest, a cottage with glowing windows, and gently swirling snow.</desc>
-              <defs>
-                <radialGradient id="glass" cx="35%" cy="25%" r="80%"><stop stop-color="#fffdf1" stop-opacity=".56"/><stop offset=".48" stop-color="#d3e6dc" stop-opacity=".25"/><stop offset="1" stop-color="#739783" stop-opacity=".45"/></radialGradient>
-                <linearGradient id="globe-sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#719282"/><stop offset="1" stop-color="#456654"/></linearGradient>
-                <linearGradient id="globe-wood" x1="0" x2="1"><stop stop-color="#79583b"/><stop offset=".5" stop-color="#c09d61"/><stop offset="1" stop-color="#745138"/></linearGradient>
-                <clipPath id="globe-mask"><circle cx="320" cy="227" r="173"/></clipPath>
-              </defs>
-              <ellipse cx="320" cy="482" rx="167" ry="18" fill="#647160" opacity=".18"/>
-              <g clip-path="url(#globe-mask)">
-                <circle cx="320" cy="227" r="174" fill="url(#globe-sky)"/>
-                <circle cx="416" cy="126" r="25" fill="#f3e2b1" opacity=".92"/>
-                <path d="m106 296 83-83 48 48 83-94 82 74 51-47 95 92v111H106z" fill="#789382" opacity=".78"/>
-                <path d="M86 344c55-33 111-25 159-5 49 21 92 16 138-7 57-28 109-17 171 11v83H86z" fill="#e7ecdd"/>
-                <path d="M94 375c66-22 107-14 156 4 48 17 92 15 136-2 56-22 112-14 165 3v48H94z" fill="#fbf7e9"/>
-                <g fill="#244c38">
-                  <path d="m204 351 40-93 41 93h-22l32 47h-101l32-47z"/>
-                  <path d="m415 354 34-79 35 79h-19l27 39h-85l27-39z"/>
-                  <path d="m169 332 28-63 28 63h-15l21 31h-68l21-31z" fill="#326246"/>
-                </g>
-                <path d="M210 325c21 8 43 8 64 0m-75 27c29 9 56 9 85 0m113-24c16 6 31 6 47 0m-57 25c22 7 42 7 63 0" fill="none" stroke="#f7f5e9" stroke-width="6" stroke-linecap="round"/>
-                <g>
-                  <path d="m306 323 42-38 46 38v47h-88z" fill="#e5d0a1"/>
-                  <path d="m299 323 49-45 53 45-9 8-44-34-40 35z" fill="#a34947"/>
-                  <path d="M331 337h17v18h-17zm32 0h17v18h-17z" fill="#f4d58a"/>
-                  <path d="M345 350v20h15v-20" fill="#694b37"/>
-                </g>
-                <g fill="#f8efd5">
-                  <circle class="world-snow" cx="173" cy="147" r="3"/><circle class="world-snow" cx="239" cy="119" r="2.3"/><circle class="world-snow" cx="298" cy="158" r="3.2"/><circle class="world-snow" cx="368" cy="184" r="2.4"/><circle class="world-snow" cx="449" cy="163" r="3"/><circle class="world-snow" cx="211" cy="216" r="2"/><circle class="world-snow" cx="399" cy="245" r="2.5"/><circle class="world-snow" cx="283" cy="276" r="2.1"/><circle class="world-snow" cx="478" cy="264" r="2"/><circle class="world-snow" cx="337" cy="210" r="1.8"/>
-                </g>
-                <path d="M184 128c22-36 50-55 83-65" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round" opacity=".5"/>
-              </g>
-              <circle cx="320" cy="227" r="174" fill="url(#glass)" stroke="#a58a58" stroke-width="4"/>
-              <circle cx="320" cy="227" r="167" fill="none" stroke="#fffaf0" stroke-opacity=".75" stroke-width="1.5"/>
-              <path d="M180 131c22-30 44-45 69-53" fill="none" stroke="#fffdf5" stroke-width="4" stroke-linecap="round" opacity=".78"/>
-              <path d="M468 190c7 20 8 39 4 57" fill="none" stroke="#fffdf5" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-              <path d="M202 390h236l-15 23H217z" fill="#bd9e63"/>
-              <rect x="193" y="409" width="254" height="72" rx="12" fill="url(#globe-wood)" stroke="#826441" stroke-width="3"/>
-              <path d="M207 423h226" stroke="#f4dfac" stroke-width="1" opacity=".65"/>
-              <rect x="257" y="425" width="126" height="42" rx="3" fill="#f3e5bf" stroke="#ad8c52"/>
-              <text x="320" y="441" fill="#6b5939" text-anchor="middle" font-family="Georgia,serif" font-size="7" letter-spacing="1.5">A LITTLE WORLD FOR</text>
-              <text x="320" y="460" fill="#3a503f" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-style="italic" data-recipient>Emma</text>
-            </svg>
-          </button>
-          <p class="world-caption" id="world-caption">tap the glass and let it snow</p>
-        </section>
+        <button class="world-globe" id="world-globe" type="button" data-recipient-aria="Shake the snow globe for" aria-label="Shake the snow globe">
+          <svg viewBox="0 0 640 730" aria-hidden="true">
+            <defs>
+              <linearGradient id="globe-sky" x2="0" y2="1"><stop style="stop-color:var(--art-sky1)"/><stop offset="1" style="stop-color:var(--art-sky3)"/></linearGradient>
+              <clipPath id="globe-round"><circle cx="320" cy="310" r="290"/></clipPath>
+            </defs>
+            <g clip-path="url(#globe-round)"><circle cx="320" cy="310" r="290" fill="url(#globe-sky)"/><g class="world-scene" id="world-scene"></g></g>
+          </svg>
+          <canvas id="globe-snow" width="1280" height="1460" aria-hidden="true"></canvas>
+          <svg viewBox="0 0 640 730" id="globe-shell" aria-hidden="true"></svg>
+        </button>
       </div>
-    </main>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <span>A LITTLE THING TO KEEP</span><span class="footer-snow" aria-hidden="true">✳ &nbsp; ❄ &nbsp; ✳</span>
-      <span>Made with love by <span class="footer-brand">dear you</span></span>
-    </footer>
-  </div>
+  <footer class="footer">
+    <div class="footer-garland" data-art="garland"></div>
+    <div class="footer-in">
+      <img src="dear_you_logo_dark.svg" alt="Dear You. Made with memories, just for you" width="1462" height="748">
+      <nav aria-label="Footer">
+        <a href="index.html">The letter</a>
+        <a href="winter.html">Snow globe</a>
+        <a href="wishes.html">Wish tree</a>
+        <a href="create.html">Card studio</a>
+      </nav>
+      <p>Made with love by dear you</p>
+    </div>
+  </footer>
+
+  <script src="dear-you-art.js"></script>
   <script src="dear-you-pages.js"></script>
   <script>
-    const page = document.querySelector('.world-page');
-    const caption = document.querySelector('#world-caption');
-    const status = document.querySelector('#status-message');
-    function swirl() {
-      page.classList.remove('is-shaking');
-      void page.offsetWidth;
-      page.classList.add('is-shaking');
-      caption.textContent = 'there goes the snow, swirling just for you';
-      status.textContent = 'Snow is swirling around Emma’s winter cottage.';
-      window.setTimeout(() => page.classList.remove('is-shaking'), 2300);
+    const { move, chime, playTune, setSound, say, radioKeys, reducedMotion } = window.DearYou;
+    const art = window.DearYouArt;
+    const globe = document.querySelector('#world-globe');
+    const scene = document.querySelector('#world-scene');
+    const canvas = document.querySelector('#globe-snow');
+    const context = canvas.getContext('2d');
+    const worlds = [...document.querySelectorAll('[data-world]')];
+    const worldNames = { village: 'the post village', forest: 'the deer forest', northpole: 'the North Pole' };
+    const recipient = window.DearYou.noteDetails.recipient;
+
+    scene.innerHTML = art.globeWorld('village');
+    document.querySelector('#globe-shell').innerHTML = art.globeGlass() + art.globeBase();
+    const plate = document.querySelector('#globe-plate');
+    plate.textContent = `For ${recipient}`;
+    const plateSize = Math.min(26, 330 / plate.textContent.length);
+    plate.setAttribute('font-size', plateSize);
+
+    /* Snow inside the glass. Units match the drawing: the globe is centred on 320, 310. */
+    const CX = 320;
+    const CY = 310;
+    const R = 278;
+    const ground = (x) => CY + 128 + Math.sin(x / 90) * 7;
+    const snow = Array.from({ length: 300 }, (_, index) => {
+      const x = CX + (Math.random() * 2 - 1) * 235;
+      return { x, y: ground(x) + Math.random() * 90, vx: 0, vy: 0, r: 1.8 + Math.random() * 3.6, float: index % 5 === 0, phase: Math.random() * 6.28 };
+    });
+    snow.filter((flake) => flake.float).forEach((flake) => { flake.y = CY - 220 + Math.random() * 320; });
+    let swirl = 0;
+    let previous = 0;
+    let visible = true;
+
+    function stir(power, direction = 1) {
+      swirl = Math.max(-9, Math.min(9, swirl + direction * power * 3));
+      snow.forEach((flake) => {
+        flake.vx += (Math.random() - .5 + direction * .35) * 420 * power;
+        flake.vy -= Math.random() * 560 * power;
+      });
     }
-    document.querySelector('#shake-button').addEventListener('click', swirl);
-    document.querySelector('#world-globe').addEventListener('click', swirl);
+    function paint() {
+      context.setTransform(2, 0, 0, 2, 0, 0);
+      context.clearRect(0, 0, 640, 730);
+      context.fillStyle = '#ffffff';
+      context.beginPath();
+      snow.forEach((flake) => { context.moveTo(flake.x + flake.r, flake.y); context.arc(flake.x, flake.y, flake.r, 0, 6.283); });
+      context.fill();
+    }
+    function tick(now) {
+      const step = Math.min(.033, (now - previous) / 1000 || 0);
+      previous = now;
+      swirl *= 1 - .7 * step;
+      snow.forEach((flake) => {
+        flake.phase += step * 2;
+        const dx = flake.x - CX;
+        const dy = flake.y - CY;
+        const resting = flake.y >= ground(flake.x) && Math.abs(flake.vy) < 30;
+        if (resting && Math.abs(swirl) < .6) {
+          if (!flake.float || Math.random() > .012) { flake.vx = 0; flake.vy = 0; return; }
+          // A few flakes always start again at the top, so it never quite stops snowing.
+          flake.x = CX + (Math.random() * 2 - 1) * 170;
+          flake.y = CY - 215;
+          flake.vx = 0;
+        }
+        flake.vx += (-dy * swirl * 1.5 + Math.sin(flake.phase) * 30 - flake.vx * 1.7) * step;
+        flake.vy += (dx * swirl * 1.5 + 62 + flake.r * 9 - flake.vy * 1.7) * step;
+        flake.x += flake.vx * step;
+        flake.y += flake.vy * step;
+        const distance = Math.hypot(flake.x - CX, flake.y - CY);
+        if (distance > R) {
+          const nx = (flake.x - CX) / distance;
+          const ny = (flake.y - CY) / distance;
+          flake.x = CX + nx * R;
+          flake.y = CY + ny * R;
+          const out = flake.vx * nx + flake.vy * ny;
+          if (out > 0) { flake.vx -= 1.4 * out * nx; flake.vy -= 1.4 * out * ny; }
+        }
+        const floor = ground(flake.x) + (flake.r * 17) % 60;
+        if (flake.y > floor) { flake.y = floor; flake.vy = 0; flake.vx *= .8; }
+      });
+      paint();
+      if (visible) window.requestAnimationFrame(tick);
+    }
+    paint();
+    if (!reducedMotion.matches) {
+      window.requestAnimationFrame(tick);
+      new IntersectionObserver(([entry]) => {
+        const start = entry.isIntersecting && !visible;
+        visible = entry.isIntersecting;
+        if (start) window.requestAnimationFrame(tick);
+      }).observe(globe);
+    }
+
+    function shake() {
+      const direction = Math.random() > .5 ? 1 : -1;
+      if (!reducedMotion.matches) {
+        stir(1, direction);
+        window.setTimeout(() => stir(.7, -direction), 170);
+        window.setTimeout(() => stir(.6, direction), 340);
+        move(globe, [0, -9, 8, -6, 5, -2, 0].map((angle) => ({ transform: `translateX(${angle * 2.4}px) rotate(${angle}deg)` })), { duration: 780, easing: 'ease-in-out', fill: 'none' });
+      }
+      chime();
+      say(`Snow is swirling around ${worldNames[scene.dataset.world || 'village']} for ${recipient}.`);
+    }
+
+    /* Drag the globe and the snow is thrown the other way. */
+    let drag = null;
+    let dragged = false;
+    globe.addEventListener('pointerdown', (event) => {
+      drag = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY };
+      dragged = false;
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!drag || reducedMotion.matches) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (Math.hypot(dx, dy) > 8) dragged = true;
+      const speedX = event.clientX - drag.lastX;
+      const speedY = event.clientY - drag.lastY;
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      const limit = (value, most) => most * Math.tanh(value / most);
+      globe.style.transform = `translate(${limit(dx, 90)}px, ${Math.min(0, limit(dy, 60))}px) rotate(${limit(dx, 90) / 9}deg)`;
+      swirl = Math.max(-9, Math.min(9, swirl - speedX * .035));
+      snow.forEach((flake) => { flake.vx -= speedX * (4 + Math.random() * 9); flake.vy -= Math.abs(speedX) * Math.random() * 11 + speedY * Math.random() * 8; });
+    });
+    function drop() {
+      if (!drag) return;
+      drag = null;
+      if (globe.style.transform) {
+        move(globe, [{ transform: globe.style.transform }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3,1.8,.5,1)', fill: 'none' });
+        globe.style.transform = '';
+      }
+      if (dragged) chime();
+    }
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+    globe.addEventListener('click', () => { if (!dragged) shake(); dragged = false; });
+    document.querySelector('#shake-button').addEventListener('click', shake);
+
+    worlds.forEach((button) => button.addEventListener('click', () => {
+      worlds.forEach((item) => item.setAttribute('aria-checked', String(item === button)));
+      scene.dataset.world = button.dataset.world;
+      scene.style.opacity = 0;
+      if (!reducedMotion.matches) stir(1.1, 1);
+      window.setTimeout(() => { scene.innerHTML = art.globeWorld(button.dataset.world); scene.style.opacity = 1; }, reducedMotion.matches ? 0 : 300);
+      chime();
+      say(`The globe now holds ${worldNames[button.dataset.world]}.`);
+    }));
+    radioKeys(worlds);
+
+    const music = document.querySelector('#music-button');
+    music.addEventListener('click', () => {
+      setSound(true);
+      const length = playTune();
+      music.disabled = true;
+      music.textContent = 'Playing Jingle Bells';
+      say('The music box is playing Jingle Bells.');
+      window.setTimeout(() => { music.disabled = false; music.textContent = 'Wind the music box'; }, length * 1000 + 600);
+    });
   </script>
 </body>
 </html>

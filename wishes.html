@@ -3,119 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2ede3">
-  <meta name="description" content="Choose a small winter wish to carry into the year ahead.">
-  <title>The Wish Book · Dear You</title>
+  <meta name="theme-color" content="#f58d86">
+  <meta name="description" content="Pick a Christmas wish off the Dear You tree, or hang one of your own.">
+  <title>The wish tree · Dear You</title>
+  <script>try { if (localStorage.getItem('dear-you-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500..700&family=Figtree:wght@400..700&display=swap">
   <link rel="stylesheet" href="dear-you-pages.css">
-  <link rel="stylesheet" href="dear-you-polish.css">
 </head>
 <body>
-  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
-  <div class="page">
-    <header class="masthead">
-      <a class="wordmark logo-wordmark" href="index.html" aria-label="Dear You home">
-        <img class="brand-logo brand-logo-light" src="dear_you_logo_vector.svg" alt="Dear You — Made with memories, just for you">
-        <img class="brand-logo brand-logo-dark" src="dear_you_logo_dark.svg" alt="Dear You — Made with memories, just for you">
-      </a>
-      <nav class="site-nav" aria-label="Keepsake pages">
-        <a href="index.html">The note</a>
-        <a href="winter.html">Winter world</a>
-        <a href="wishes.html" aria-current="page">Wish book</a>
-        <a href="create.html">Card studio</a>
-      </nav>
-      <div class="head-tools">
-        <span class="edition">A winter keepsake · no. 03</span>
-        <button class="sound-toggle motion-toggle" id="snow-toggle" type="button" aria-pressed="true" aria-label="Pause snowfall" title="Pause snowfall">
-          <span class="sound-icon" aria-hidden="true">❄</span><span id="snow-label">Snow on</span>
-        </button>
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on little chimes">
-          <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Chimes off</span>
-        </button>
-        <button class="sound-toggle theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Turn on dark mode" title="Toggle dark mode">
-          <span class="sound-icon" id="theme-icon" aria-hidden="true">☾</span><span class="theme-label" id="theme-label">Dark mode</span>
-        </button>
-      </div>
-    </header>
+  <canvas id="snowfall" data-density=".6" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Dear You home">
+      <img class="logo-light" src="dear_you_logo_vector.svg" alt="Dear You. Made with memories, just for you" width="1462" height="748">
+      <img class="logo-dark" src="dear_you_logo_dark.svg" alt="Dear You. Made with memories, just for you" width="1462" height="748">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">The letter</a>
+      <a href="winter.html">Snow globe</a>
+      <a href="wishes.html" aria-current="page">Wish tree</a>
+      <a href="create.html">Card studio</a>
+    </nav>
+    <div class="tools" id="tools"></div>
+  </header>
 
-    <main class="wish-page">
-      <div class="wish-layout">
-        <section class="feature-copy" aria-labelledby="wish-heading">
-          <p class="eyebrow">Chapter three · keep a little hope</p>
-          <h1 id="wish-heading">Pick a wish<br>to carry <em>with you.</em></h1>
-          <p class="wish-intro">Choose the words that feel right for <span data-recipient>Emma</span> today. Keep them close, or let the little wish book choose for you.</p>
-          <div class="feature-actions">
-            <button class="primary-button" id="surprise-button" type="button">Surprise me <span aria-hidden="true">✧</span></button>
-            <a class="quiet-link" href="winter.html">Back to the winter world →</a>
-            <a class="quiet-link restart-link" href="index.html">Read the note again ↗</a>
+  <main>
+    <section class="hero wish-hero" aria-labelledby="wish-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="wish-heading">Pick a wish off the tree</h1>
+          <p class="lead">Each ornament is holding one for <span data-recipient>Emma</span>. Choose the one that catches your eye, or let the tree decide.</p>
+          <div class="tag" id="wish-tag" aria-live="polite" aria-atomic="true">
+            <p class="tag-label" id="selected-label">Your wish is waiting</p>
+            <p class="tag-text" id="selected-text">Tap an ornament to read it.</p>
           </div>
-          <a class="card-journey-link" id="create-card-link" href="create.html">Turn your wish into a card <span aria-hidden="true">↗</span></a>
-          <div class="selected-wish" aria-live="polite" aria-atomic="true">
-            <span class="selected-label" id="selected-label">Your wish is waiting</span>
-            <p class="selected-text" id="selected-text">Choose a card and tuck a little hope in your pocket.</p>
+          <div class="row">
+            <button class="btn" id="surprise-button" type="button">Surprise me</button>
+            <a class="btn plain" id="create-card-link" href="create.html">Put it in a card</a>
+          </div>
+          <div class="own-wish">
+            <form id="own-form">
+              <label class="field" for="own-input">Hang a wish of your own<input id="own-input" maxlength="120" autocomplete="off" required></label>
+              <button class="btn gold" type="submit">Hang it</button>
+            </form>
           </div>
           <p class="sr-only" id="status-message" aria-live="polite" aria-atomic="true"></p>
-        </section>
+        </div>
 
-        <section class="wish-board" aria-label="Choose one of four little wishes">
-          <button class="wish-option" type="button" data-wish="May the little things keep finding you." aria-pressed="false">
-            <span class="wish-symbol" aria-hidden="true">✧</span>
-            <span class="wish-number">A wish for wonder · 01</span>
-            <span class="wish-copy">May the little things keep finding you.</span>
-          </button>
-          <button class="wish-option" type="button" data-wish="May there always be a light on when you come home." aria-pressed="false">
-            <span class="wish-symbol" aria-hidden="true">⌂</span>
-            <span class="wish-number">A wish for home · 02</span>
-            <span class="wish-copy">May there always be a light on when you come home.</span>
-          </button>
-          <button class="wish-option" type="button" data-wish="May this season leave a little warmth in your pockets." aria-pressed="false">
-            <span class="wish-symbol" aria-hidden="true">❄</span>
-            <span class="wish-number">A wish for warmth · 03</span>
-            <span class="wish-copy">May this season leave a little warmth in your pockets.</span>
-          </button>
-          <button class="wish-option" type="button" data-wish="May the year ahead bring you reasons to look up." aria-pressed="false">
-            <span class="wish-symbol" aria-hidden="true">☾</span>
-            <span class="wish-number">A wish for tomorrow · 04</span>
-            <span class="wish-copy">May the year ahead bring you reasons to look up.</span>
-          </button>
-        </section>
+        <div class="tree" role="group" aria-label="Wish tree">
+          <div class="tree-art" data-art="tree" aria-hidden="true"></div>
+          <button class="ornament" type="button" style="left:46.5%;top:27%;--d:-0.0s" data-kind="star" data-art="ornament:star" data-wish="May the little things keep finding you." data-label="A wish for wonder" aria-pressed="false" aria-label="A wish for wonder"></button>
+          <button class="ornament" type="button" style="left:59.5%;top:38%;--d:-0.7s" data-kind="house" data-art="ornament:house" data-wish="May there always be a light on when you come home." data-label="A wish for home" aria-pressed="false" aria-label="A wish for home"></button>
+          <button class="ornament" type="button" style="left:37%;top:42%;--d:-1.4s" data-kind="mitten" data-art="ornament:mitten" data-wish="May this season leave a little warmth in your pockets." data-label="A wish for warmth" aria-pressed="false" aria-label="A wish for warmth"></button>
+          <button class="ornament" type="button" style="left:66%;top:53%;--d:-2.1s" data-kind="moon" data-art="ornament:moon" data-wish="May the year ahead bring you reasons to look up." data-label="A wish for tomorrow" aria-pressed="false" aria-label="A wish for tomorrow"></button>
+          <button class="ornament" type="button" style="left:50.5%;top:54.5%;--d:-2.8s" data-kind="heart" data-art="ornament:heart" data-wish="May the people you love feel close, however far away they are." data-label="A wish for togetherness" aria-pressed="false" aria-label="A wish for togetherness"></button>
+          <button class="ornament" type="button" style="left:32%;top:58%;--d:-3.5s" data-kind="bell" data-art="ornament:bell" data-wish="May good news be the first thing through your door." data-label="A wish for good news" aria-pressed="false" aria-label="A wish for good news"></button>
+          <button class="ornament" type="button" style="left:59%;top:68.5%;--d:-4.2s" data-kind="candle" data-art="ornament:candle" data-wish="May your longest nights have the best company." data-label="A wish for company" aria-pressed="false" aria-label="A wish for company"></button>
+          <button class="ornament" id="own-ornament" type="button" style="left:42%;top:73%;--d:-2s" data-kind="ball" data-art="ornament:ball" data-label="Your own wish" aria-pressed="false" aria-label="Your own wish" hidden></button>
+        </div>
       </div>
-    </main>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <span>A LITTLE THING TO KEEP</span><span class="footer-snow" aria-hidden="true">✳ &nbsp; ❄ &nbsp; ✳</span>
-      <span>Made with love by <span class="footer-brand">dear you</span></span>
-    </footer>
-  </div>
+  <footer class="footer">
+    <div class="footer-garland" data-art="garland"></div>
+    <div class="footer-in">
+      <img src="dear_you_logo_dark.svg" alt="Dear You. Made with memories, just for you" width="1462" height="748">
+      <nav aria-label="Footer">
+        <a href="index.html">The letter</a>
+        <a href="winter.html">Snow globe</a>
+        <a href="wishes.html">Wish tree</a>
+        <a href="create.html">Card studio</a>
+      </nav>
+      <p>Made with love by dear you</p>
+    </div>
+  </footer>
+
+  <script src="dear-you-art.js"></script>
   <script src="dear-you-pages.js"></script>
   <script>
-    const wishCards = [...document.querySelectorAll('.wish-option')];
-    const selectedText = document.querySelector('#selected-text');
-    const selectedLabel = document.querySelector('#selected-label');
-    const status = document.querySelector('#status-message');
-    const createCardLink = document.querySelector('#create-card-link');
-    let selectedIndex = -1;
+    const { move, burstFrom, chime, say, reducedMotion, remember, recall, noteDetails } = window.DearYou;
+    const ornaments = [...document.querySelectorAll('.ornament')];
+    const ownOrnament = document.querySelector('#own-ornament');
+    const ownInput = document.querySelector('#own-input');
+    const tag = document.querySelector('#wish-tag');
+    const cardLink = document.querySelector('#create-card-link');
+    let chosen = null;
 
-    function chooseWish(index) {
-      selectedIndex = index;
-      wishCards.forEach((card, cardIndex) => card.setAttribute('aria-pressed', String(cardIndex === index)));
-      const wish = wishCards[index].dataset.wish;
-      selectedText.textContent = wish;
-      selectedLabel.textContent = `Tucked away for ${window.DearYou.noteDetails.recipient}`;
-      status.textContent = `Selected wish: ${wish}`;
-      const cardUrl = new URL('create.html', window.location.href);
-      cardUrl.search = new URLSearchParams({
-        to: window.DearYou.noteDetails.recipient,
-        from: window.DearYou.noteDetails.sender,
-        message: wish
-      }).toString();
-      createCardLink.href = cardUrl.toString();
+    async function chooseWish(ornament) {
+      chosen = ornament;
+      ornaments.forEach((item) => item.setAttribute('aria-pressed', String(item === ornament)));
+      const { wish, label } = ornament.dataset;
+      const link = new URL('create.html', window.location.href);
+      link.search = new URLSearchParams({ to: noteDetails.recipient, from: noteDetails.sender, message: wish }).toString();
+      cardLink.href = link.toString();
+      chime();
+      burstFrom(ornament, 14);
+
+      // A copy of the ornament carries the wish across to the tag.
+      if (!reducedMotion.matches) {
+        const from = ornament.getBoundingClientRect();
+        const to = tag.getBoundingClientRect();
+        const courier = ornament.cloneNode(true);
+        courier.removeAttribute('id');
+        courier.setAttribute('aria-hidden', 'true');
+        courier.tabIndex = -1;
+        courier.style.cssText = `position:fixed;z-index:50;left:${from.left}px;top:${from.top}px;width:${from.width}px;min-width:0;transform:none;pointer-events:none`;
+        document.body.append(courier);
+        const dx = to.left + 32 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        await move(courier, [
+          { transform: 'none', opacity: 1 },
+          { transform: `translate(${dx * .5}px, ${dy * .5 - 90}px) scale(1.2) rotate(-14deg)`, opacity: 1, offset: .5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(.3) rotate(-30deg)`, opacity: .2 }
+        ], { duration: 680, easing: 'ease-in-out' });
+        courier.remove();
+      }
+      if (chosen !== ornament) return;
+      document.querySelector('#selected-label').textContent = `${label}, for ${noteDetails.recipient}`;
+      document.querySelector('#selected-text').textContent = wish;
+      move(tag, [{ transform: 'rotate(-5deg) scale(.95)' }, { transform: 'rotate(3deg) scale(1.02)', offset: .4 }, { transform: 'none' }], { duration: 620, fill: 'none' });
+      const box = tag.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > window.innerHeight) tag.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     }
 
-    wishCards.forEach((card, index) => card.addEventListener('click', () => chooseWish(index)));
+    function hangOwn(text) {
+      ownOrnament.dataset.wish = text;
+      ownOrnament.hidden = false;
+    }
+    const savedWish = recall('dear-you-own-wish');
+    if (savedWish) { hangOwn(savedWish.slice(0, 120)); ownInput.value = savedWish.slice(0, 120); }
+
+    ornaments.forEach((ornament) => ornament.addEventListener('click', () => chooseWish(ornament)));
     document.querySelector('#surprise-button').addEventListener('click', () => {
-      let nextIndex = Math.floor(Math.random() * wishCards.length);
-      if (wishCards.length > 1 && nextIndex === selectedIndex) nextIndex = (nextIndex + 1) % wishCards.length;
-      chooseWish(nextIndex);
+      const others = ornaments.filter((ornament) => !ornament.hidden && ornament !== chosen);
+      chooseWish(others[Math.floor(Math.random() * others.length)]);
+    });
+    document.querySelector('#own-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = ownInput.value.trim();
+      if (!text) return;
+      remember('dear-you-own-wish', text);
+      hangOwn(text);
+      move(ownOrnament, [{ transform: 'translate(-50%, -260px) rotate(-30deg)', opacity: 0 }, { transform: 'translate(-50%, 14px) rotate(8deg)', opacity: 1, offset: .65 }, { transform: 'translate(-50%, 0)', opacity: 1 }], { duration: 800, fill: 'none' }).then(() => burstFrom(ownOrnament, 20));
+      chime();
+      say('Your wish is on the tree. It is saved on this device.');
+      if (ownOrnament.getBoundingClientRect().bottom > window.innerHeight) ownOrnament.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     });
   </script>
 </body>
